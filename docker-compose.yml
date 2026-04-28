@@ -1,0 +1,42 @@
+
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: erp_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - backend-network
+
+  odoo:
+    image: odoo:18
+    container_name: erp_odoo
+    restart: always
+    depends_on:
+      - postgres
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: erp_postgres
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    networks:
+      - backend-network
+
+volumes:
+  postgres_data:
+  odoo_data:
+
+networks:
+  backend-network:
+    external: true

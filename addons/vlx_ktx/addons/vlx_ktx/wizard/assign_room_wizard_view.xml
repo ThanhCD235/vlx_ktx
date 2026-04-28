@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_assign_room_wizard_form" model="ir.ui.view">
+        <field name="name">assign.room.wizard.form</field>
+        <field name="model">assign.room.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Chọn phòng KTX">
+                <group>
+                    <field name="allowed_location_ids" widget="many2many_tags" invisible="1"/>
+                    <field name="applicant_id" invisible="1"/>
+                    <field name="x_gender" invisible="1"/>
+                    <field name="location_id_code" invisible="1"/>
+
+                    <field name="location_id" 
+                        options="{'no_create': True, 'no_open': True}"
+                        domain="[('id', 'in', allowed_location_ids)]"/>
+
+                    <field name="allowed_room_ids" widget="many2many_tags" invisible="1"/>
+                    <field name="room_id" 
+                        options="{'no_create': True, 'no_open': True}"
+                        readonly="not location_id"
+                        required="location_id"
+                        domain="[('id', 'in', allowed_room_ids)]"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_assign" string="Xác nhận xếp phòng" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assign_room_server" model="ir.actions.server">
+        <field name="name">Xếp phòng KTX</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if env.user.has_group('vlx_ktx.group_vlx_accounting') and not env.is_admin():
+    raise UserError('Nhóm Kế toán không có quyền Xếp phòng KTX!')
+action = {
+    'name': 'Chọn phòng KTX',
+    'type': 'ir.actions.act_window',
+    'res_model': 'assign.room.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {'active_ids': records.ids}
+}
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_category_form_ktx" model="ir.ui.view">
+        <field name="name">hr.applicant.category.form.ktx</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình Phòng KTX">
+                <sheet>
+                    <group>
+                        <field name="name" string="Tên phòng"/>
+                        <field name="x_ktx_location" string="Khu vực"/>
+                        <field name="x_studio_loai_phong" string="Giới tính Phòng"/>
+                        <field name="max_capacity" string="Sức chứa tối đa"/>
+                        <field name="vacancy" string="Số chỗ còn trống" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_category_list_inherit" model="ir.ui.view">
+        <field name="name">hr.applicant.category.list.inherit</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_category_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_ktx_location" string="Khu vực"/>
+                <field name="x_studio_loai_phong" string="Giới tính Phòng"/>
+                <field name="max_capacity" string="Sức chứa"/>
+                <field name="vacancy" string="Còn trống" decoration-danger="vacancy == 0" decoration-success="vacancy > 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_category_pivot" model="ir.ui.view">
+        <field name="name">hr.applicant.category.pivot</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="arch" type="xml">
+            <pivot string="Thống kê KTX" sample="1">
+                <field name="x_ktx_location" type="row"/>
+                <field name="x_studio_loai_phong" type="row"/>
+                <field name="vacancy" type="measure"/>
+                <field name="max_capacity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_category_graph" model="ir.ui.view">
+        <field name="name">hr.applicant.category.graph</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="arch" type="xml">
+            <graph string="Thống kê chỗ trống KTX" type="bar" sample="1">
+                <field name="x_ktx_location"/>
+                <field name="vacancy" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_category_search_ktx" model="ir.ui.view">
+        <field name="name">hr.applicant.category.search.ktx</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Phòng KTX">
+                <field name="name" string="Tên phòng"/>
+                <field name="x_ktx_location" string="Khu vực"/>
+                <field name="x_studio_loai_phong" string="Giới tính"/>
+                <separator/>
+                <filter string="Còn chỗ trống" name="has_vacancy" domain="[('vacancy', '>', 0)]"/>
+                <filter string="Đã đầy" name="full" domain="[('vacancy', '=', 0)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Khu vực" name="group_location" context="{'group_by': 'x_ktx_location'}"/>
+                    <filter string="Giới tính" name="group_gender" context="{'group_by': 'x_studio_loai_phong'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_recruitment.hr_applicant_category_action" model="ir.actions.act_window">
+        <field name="name">Tags</field>
+        <field name="res_model">hr.applicant.category</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_hr_applicant_category_search_ktx"/>
+    </record>
+
+
+    <record id="view_hr_applicant_form_inherit_ktx_history" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.ktx.history</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='linkedin_profile']" position="after">
+                <field name="x_identification_id" string="Số CCCD"/>
+                <field name="x_birthday" string="Ngày sinh"/>
+                <field name="x_gender" string="Giới tính"/>
+                <field name="x_hometown" string="Quê quán"/>
+                <field name="x_stay_ktx" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='categ_ids']" position="before">
+                <field name="x_ktx_location" string="Khu vực KTX" readonly="1" force_save="1"/>
+                <field name="x_working_company_id" string="Công ty làm việc (KTX)"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+               <page string="Lịch sử KTX" name="ktx_history">
+                    <field name="x_ktx_history_ids" readonly="1">
+                        <list string="Lịch sử vào ra" 
+                            decoration-info="state == 'draft'" 
+                            decoration-success="state == 'approved'"
+                            decoration-danger="state == 'refused'">
+                            
+                            <field name="room_id" string="Phòng"/>
+                            <field name="x_proposed_location" string="Khu Vực đề xuất"/>
+                            <field name="x_proposed_sub_zone" string="Khu đề xuất"/>
+                            <field name="create_date" string="Ngày gửi yêu cầu"/>
+                            <field name="check_in_date" string="Thời gian vào" invisible="state == 'draft'"/>
+                            <field name="check_out_date" string="Thời gian ra"/>
+                            
+                            <field name="state" 
+                                widget="badge" 
+                                decoration-info="state == 'draft'" 
+                                decoration-success="state == 'approved'"
+                                decoration-danger="state == 'refused'"/>
+
+                            <field name="user_action_name" string="Người xác nhận" invisible="state == 'draft'"/>
+
+                            <field name="notes" string="Ghi chú"/>
+
+                            <button name="action_approve" 
+                                    string="Duyệt" 
+                                    type="object" 
+                                    icon="fa-check" 
+                                    class="btn-primary" 
+                                    groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"
+                                    invisible="state != 'draft'"/>
+                            
+                            <button name="action_refuse" 
+                                    string="Từ chối" 
+                                    type="object" 
+                                    icon="fa-times" 
+                                    class="btn-danger" 
+                                    groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"
+                                    invisible="state != 'draft'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- <record id="view_hr_applicant_form_inherit_ktx_company" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.ktx.company</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='x_gender']" position="before">
+                <field name="x_partner_id" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <record id="view_hr_applicant_pivot_ktx_company" model="ir.ui.view">
+        <field name="name">hr.applicant.pivot.ktx.company</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <pivot string="Thống kê lao động chi tiết" sample="1">
+                <field name="x_ktx_location" type="row"/>
+                <field name="x_working_company_id" type="row"/>
+                
+                <field name="partner_name" type="col"/>
+                
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_kanban_inherit_ktx" model="ir.ui.view">
+        <field name="name">hr.applicant.kanban.inherit.ktx</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_ids']" position="after">
+                <field name="x_stay_ktx" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_name']" position="after">
+                <div class="mt-1">
+                    <t t-if="record.x_stay_ktx.raw_value == 'yes'">
+                        <span class="badge rounded-pill text-bg-info">
+                            <i class="fa fa-home"/> Ở KTX: Có
+                        </span>
+                    </t>
+                    <t t-else="">
+                        <span class="badge rounded-pill text-bg-danger">
+                            <i class="fa fa-times"/> Ở KTX: Không
+                        </span>
+                    </t>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+   
+
+    <record id="hr_recruitment.crm_case_categ0_act_job" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form,pivot,graph,calendar,activity</field>
+    </record>
+
+    <record id="view_hr_applicant_form_inherit_physical_skill" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.physical.skill</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                
+                <page string="Sàng lọc (Physical)" name="physical_tab">
+                    <group>
+                        <group string="Thông tin sức khỏe">
+                            <field name="x_vision"/>
+                            <field name="x_has_tattoo"/>
+                        </group>
+                        <group string="Đánh giá kết quả">
+                            <field name="x_physical_result" widget="radio" options="{'horizontal': true}"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Test Skill" name="skill_test_tab">
+                    <group>
+                        <group string="Kết quả bài test">
+                            <field name="x_iq_score"/>
+                            <field name="x_skill_grade"/>
+                        </group>
+                        <group string="Ghi chú kỹ năng">
+                            <field name="x_skill_notes" placeholder="Nhận xét nhanh về khả năng thao tác..."/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Phỏng vấn" name="interview_tab">
+                    <group>
+                        <group string="Tiêu chí đánh giá">
+                            <field name="x_is_interviewed"/>
+                            <field name="x_interview_attitude" widget="priority"/>
+                            <field name="x_interview_experience"/>
+                            <field name="x_interview_commitment"/>
+                        </group>
+                        <group string="Tổng kết phỏng vấn">
+                            <field name="x_interview_notes" 
+                                placeholder="Nhập nhận xét về tác phong, kỹ năng giao tiếp..."/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Chờ kết quả" name="waiting_result_tab">
+                    <group>
+                        <group>
+                            <field name="x_is_passed" readonly="x_is_interviewed == False"/>
+                            <field name="x_is_failed" readonly="x_is_interviewed == False"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Cấu hình Cư trú" name="residency_logic_tab">
+                    <group>
+                        <group string="Xác định hình thức">
+                            <field name="x_stay_ktx" widget="radio" options="{'horizontal': true}"/>
+                            <field name="x_housing_allowance" readonly="1" force_save="1" decoration-bf="1"/>
+                            <field name="x_gender" invisible="1"/>
+                            <field name="x_selected_location_code" invisible="1"/>
+                            <field name="x_backup_zone_id" invisible="1"/>
+                            <field name="x_backup_categ_ids" widget="many2many_tags" invisible="1"/>
+                        </group>
+
+                        <group string="Chi tiết điều phối">
+                            <field name="x_allowed_location_ids" widget="many2many_tags" invisible="1"/>
+
+                            <!-- NEW: KTX fields when stay_ktx == yes -->
+                            <field name="x_allowed_room_ids" widget="many2many_tags" invisible="1"/>
+                            
+                            <field name="x_selected_location_id" 
+                                options="{'no_create': True, 'no_open': True}" 
+                                invisible="not x_working_company_id or x_stay_ktx == 'no'"
+                                domain="[('id', 'in', x_allowed_location_ids)]"
+                                placeholder="Chọn KTX đề xuất..."/>
+                            
+                             <field name="x_proposed_zone_id" 
+                                string="Đề xuất phòng"
+                                invisible="x_stay_ktx == 'no'" 
+                                options="{'no_create': True, 'no_open': True}"
+                                domain="[('id', 'in', x_allowed_room_ids)]"
+                                placeholder="Chọn phòng đề xuất..."/>
+
+                            <button name="action_confirm_residency" 
+                                string="Xác nhận xếp phòng" 
+                                type="object" 
+                                class="btn-primary"
+                                invisible="x_stay_ktx == 'no' or not x_proposed_zone_id"
+                                help="Gửi yêu cầu hoặc duyệt thẳng (nếu là QL)."/>
+                                
+                            <div invisible="x_stay_ktx == 'no'" class="alert alert-info" role="alert">
+                                <i class="fa fa-lock"/> Tuyển dụng chỉ được đề xuất Zone. Số phòng sẽ do Quản lý KTX sắp xếp.
+                            </div>
+
+                            <!-- PRESERVED: Bus fields when stay_ktx == no -->
+                            <field name="x_wants_bus" 
+                                string="Cần xe đưa đón?"
+                                invisible="x_stay_ktx != 'no'" 
+                                required="x_stay_ktx == 'no'"/>
+
+                            <field name="x_bus_route_id" 
+                                string="Tuyến xe"
+                                options="{'no_create': True, 'no_open': True}"
+                                invisible="x_stay_ktx != 'no' or x_wants_bus != 'yes'" 
+                                required="x_stay_ktx == 'no' and x_wants_bus == 'yes'"
+                                placeholder="Bắt buộc chọn tuyến xe đón..."/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Ký cam kết" name="commitment_tab">
+                    <group>
+                        <group string="Chữ ký điện tử">
+                            <field name="x_signature" widget="signature" readonly="not x_is_passed"/>
+                        </group>
+                        <group string="Chụp ảnh cam kết">
+                            <field name="x_commitment_image" widget="image" options="{'size': [200, 200]}" readonly="not x_is_passed"/>
+                        </group>
+                    </group>
+                </page>
+
+                <page string="Bàn giao" name="handover_tab">
+                    <group>
+                        <group string="Trạng thái đi làm">
+                            <field name="x_is_handed_over" widget="boolean_toggle" readonly="not x_signature or not x_commitment_image"/>
+                            <div class="alert alert-info mt-2" role="alert" invisible="x_is_handed_over == False">
+                                <i class="fa fa-paw"/> Ứng viên này đã được bàn giao sang danh sách đi làm chính thức.
+                            </div>
+                        </group>
+                    </group>
+                </page>
+
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_kanban_inherit_ktx" model="ir.ui.view">
+        <field name="name">hr.applicant.kanban.inherit.ktx</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_ids']" position="after">
+                <div class="mt-1">
+                    <field name="x_display_ktx_status" 
+                        widget="badge" 
+                        decoration-warning="x_display_ktx_status == 'Đang chờ xác nhận...'"
+                        decoration-success="x_display_ktx_status != 'Đang chờ xác nhận...' and x_display_ktx_status != False"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='categ_ids']" position="attributes">
+                <attribute name="invisible">1</attribute> 
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_hr_applicant_list_inherit_ktx" model="ir.ui.view">
+        <field name="name">hr.applicant.list.inherit.ktx</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_name']" position="after">
+                <field name="x_stay_ktx" string="Ở KTX" optional="show"/>
+                <field name="x_display_ktx_status" 
+                    string="Trạng thái KTX" 
+                    widget="badge" 
+                    decoration-warning="x_display_ktx_status == 'Đang chờ xác nhận...'" 
+                    decoration-success="x_display_ktx_status != 'Đang chờ xác nhận...' and x_display_ktx_status != False" 
+                    optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_ktx_leave_wizard_form" model="ir.ui.view">
+        <field name="name">ktx.leave.wizard.form</field>
+        <field name="model">ktx.leave.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xác nhận rời KTX">
+                <sheet>
+                    <p class="alert alert-warning" role="alert">
+                        <strong>Chú ý:</strong> Hành động này sẽ xóa dữ liệu liên quan đến KTX của những người đã chọn. Bạn có chắc chắn muốn tiếp tục?
+                    </p>
+                    <field name="applicant_ids" widget="many2many_tags" readonly="1"/>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_leave" string="Đồng ý rời KTX" type="object" class="btn-danger"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_applicant_leave_ktx" model="ir.actions.server">
+        <field name="name">Rời KTX</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_open_leave_ktx_wizard()
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_form_inherit_readonly_fields" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.readonly.fields</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_ids']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='categ_ids']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='categ_ids']" position="after">
+                <field name="x_ktx_site_id" string="KTX" readonly="1" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_ktx_bus_route_list" model="ir.ui.view">
+        <field name="name">ktx.bus.route.list</field>
+        <field name="model">ktx.bus.route</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="location"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ktx_bus_route" model="ir.actions.act_window">
+        <field name="name">Danh sách Tuyến xe</field>
+        <field name="res_model">ktx.bus.route</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <menuitem id="menu_ktx_bus_route" 
+              name="Tuyến xe đưa đón" 
+              parent="hr_recruitment.menu_hr_recruitment_configuration" 
+              action="action_ktx_bus_route" 
+              sequence="90"/>
+
+    <record id="view_ktx_location_tree" model="ir.ui.view">
+        <field name="name">ktx.location.list</field>
+        <field name="model">ktx.location</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ktx_company_list" model="ir.ui.view">
+        <field name="name">ktx.company.list</field>
+        <field name="model">ktx.company</field>
+        <field name="arch" type="xml">
+            <list string="Công ty đối tác">
+                <field name="name"/>
+                <field name="location_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ktx_company_form" model="ir.ui.view">
+        <field name="name">ktx.company.form</field>
+        <field name="model">ktx.company</field>
+        <field name="arch" type="xml">
+            <form string="Công ty đối tác">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Tên công ty"/>
+                        <h1><field name="name" placeholder="VD: Foxconn, Wistron..."/></h1>
+                    </div>
+                    <group>
+                        <group string="Vị trí &amp; Khu vực">
+                            <field name="location_id"/> 
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ktx_location" model="ir.actions.act_window">
+        <field name="name">Danh mục Khu vực</field>
+        <field name="res_model">ktx.location</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_ktx_company" model="ir.actions.act_window">
+        <field name="name">Công ty đối tác</field>
+        <field name="res_model">ktx.company</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có công ty nào.
+            </p>
+            <p>Bấm "New" để thêm công ty đầu tiên.</p>
+        </field>
+    </record>
+
+    <record id="action_ktx_company_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_ktx_company_list"/>
+        <field name="act_window_id" ref="action_ktx_company"/>
+    </record>
+
+    <record id="action_ktx_company_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ktx_company_form"/>
+        <field name="act_window_id" ref="action_ktx_company"/>
+    </record>
+
+    <menuitem id="menu_ktx_root" name="Quản lý Công ty và Khu vực" sequence="10" groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"/>
+
+    <menuitem id="menu_ktx_config" name="Công ty và Khu vực" parent="menu_ktx_root" sequence="100"/>
+
+    <menuitem id="menu_ktx_location" 
+            name="Khu vực KTX" 
+            parent="menu_ktx_config" 
+            action="action_ktx_location" 
+            sequence="10"/>
+
+    <menuitem id="menu_ktx_company" 
+            name="Công ty đối tác" 
+            parent="menu_ktx_config" 
+            action="action_ktx_company" 
+            sequence="20"/>
+
+</odoo>

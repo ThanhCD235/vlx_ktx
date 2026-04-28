@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View danh sách phòng trống hoàn toàn -->
+    <record id="view_ktx_empty_rooms_list" model="ir.ui.view">
+        <field name="name">hr.applicant.category.empty.list</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <list string="Phòng trống hoàn toàn" decoration-success="vacancy == max_capacity">
+                <field name="name" string="Số phòng"/>
+                <field name="x_ktx_location" string="Khu vực"/>
+                <field name="x_ktx_site_id" string="Tòa KTX"/>
+                <field name="x_sub_zone_gender" string="Khu"/>
+                <field name="x_studio_loai_phong" string="Giới tính"/>
+                <field name="max_capacity" string="Sức chứa"/>
+                <field name="vacancy" string="Số chỗ trống"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View cho Phòng trống hoàn toàn -->
+    <record id="view_ktx_empty_rooms_search" model="ir.ui.view">
+        <field name="name">hr.applicant.category.empty.search</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Phòng trống">
+                <field name="name" string="Số phòng"/>
+                <field name="x_ktx_site_id" string="Tòa KTX"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Khu vực" name="group_by_location" context="{'group_by': 'x_ktx_location'}"/>
+                    <filter string="Tòa KTX" name="group_by_site" context="{'group_by': 'x_ktx_site_id'}"/>
+                    <filter string="Khu" name="group_by_zone" context="{'group_by': 'x_sub_zone_gender'}"/>
+                    <filter string="Giới tính" name="group_by_gender" context="{'group_by': 'x_studio_loai_phong'}"/>
+                </group>
+                
+                <searchpanel>
+                    <field name="x_ktx_location" icon="fa-map-marker" string="KHU VỰC" enable_counters="1"/>
+                    <field name="x_ktx_site_id" icon="fa-building-o" string="KTX" enable_counters="1"/>
+                    <field name="x_sub_zone_gender" icon="fa-folder-open" string="KHU" enable_counters="1"/>
+                    <field name="x_studio_loai_phong" icon="fa-venus-mars" string="GIỚI TÍNH" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Hành động: Chỉ hiện phòng có vacancy == max_capacity -->
+    <record id="action_ktx_empty_rooms" model="ir.actions.act_window">
+        <field name="name">Phòng trống hoàn toàn</field>
+        <field name="res_model">hr.applicant.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_empty', '=', True)]</field>
+        <field name="context">{'search_default_group_by_location': 1, 'search_default_group_by_site': 1, 'search_default_group_by_zone': 1, 'search_default_group_by_gender': 1, 'expand': 1}</field>
+        <field name="view_id" ref="view_ktx_empty_rooms_list"/>
+        <field name="search_view_id" ref="view_ktx_empty_rooms_search"/>
+    </record>
+
+</odoo>

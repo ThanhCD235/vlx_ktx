@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         FORM VIEW: Wizard Hoán đổi Phòng KTX
+    ============================================================ -->
+    <record id="view_swap_room_wizard_form" model="ir.ui.view">
+        <field name="name">swap.room.wizard.form</field>
+        <field name="model">swap.room.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Hoán đổi Phòng KTX">
+                <sheet>
+
+                    <!-- Header info -->
+                    <div class="oe_title mb-3">
+                        <h3>
+                            <i class="fa fa-exchange me-2"/>
+                            Hoán đổi / Chuyển phòng KTX
+                        </h3>
+                    </div>
+
+                    <!-- Chọn kiểu swap -->
+                    <group string="Kiểu hoán đổi">
+                        <field name="swap_mode"
+                               widget="radio"
+                               options="{'horizontal': true}"/>
+                        <field name="applicant_count" invisible="1"/>
+                    </group>
+
+                    <!-- Phần cấu hình theo mode -->
+
+                    <!-- Mode: Chuyển sang phòng trống -->
+                    <group string="Phòng đích" invisible="swap_mode != 'to_room'">
+                        <field name="target_room_id"
+                               options="{'no_create': True, 'no_open': True}"
+                               domain="[('x_ktx_location', '!=', False), ('vacancy', '>', 0)]"
+                               placeholder="Chọn phòng còn chỗ trống..."
+                               required="swap_mode == 'to_room'"/>
+                        <field name="target_room_vacancy"
+                               string="Chỗ trống còn lại"
+                               readonly="1"
+                               invisible="not target_room_id"/>
+                        <field name="target_room_gender"
+                               string="Giới tính phòng đích"
+                               readonly="1"
+                               invisible="not target_room_id"/>
+                        <field name="target_room_status"
+                               string="Trạng thái phòng đích"
+                               widget="badge"
+                               decoration-success="target_room_status == 'empty'"
+                               decoration-warning="target_room_status == 'partial'"
+                               decoration-danger="target_room_status == 'full'"
+                               readonly="1"
+                               invisible="not target_room_id"/>
+                    </group>
+
+                    <!-- Thông tin tóm tắt -->
+                    <div class="alert alert-info" role="alert"
+                         invisible="not summary_info">
+                        <i class="fa fa-info-circle me-1"/>
+                        <field name="summary_info" readonly="1" nolabel="1"/>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert"
+                         invisible="swap_mode != 'between' or applicant_count == 2">
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        <strong>Lưu ý:</strong> Chế độ "Hoán đổi 2 ứng viên" yêu cầu
+                        <strong>đúng 2 ứng viên</strong>.
+                        Hiện có <field name="applicant_count" readonly="1" nolabel="1"/> ứng viên —
+                        hãy <strong>xóa bớt dòng</strong> để còn lại đúng 2 người.
+                    </div>
+
+                    <!-- Danh sách ứng viên (editable: có thể xóa/thêm dòng) -->
+                    <separator string="Danh sách ứng viên (xóa dòng để loại khỏi swap, thêm dòng để bổ sung)"/>
+                    <field name="line_ids">
+                        <list string="Ứng viên" editable="bottom">
+                            <field name="applicant_id"
+                                   string="Ứng viên"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="partner_name" string="Tên ứng viên" readonly="1"/>
+                            <field name="x_gender"
+                                   string="Giới tính"
+                                   widget="badge"
+                                   decoration-info="x_gender == 'male'"
+                                   decoration-danger="x_gender == 'female'"
+                                   readonly="1"/>
+                            <field name="x_stay_ktx"
+                                   string="Ở KTX"
+                                   widget="badge"
+                                   decoration-success="x_stay_ktx == 'yes'"
+                                   decoration-danger="x_stay_ktx == 'no'"
+                                   readonly="1"/>
+                            <field name="current_room_name"
+                                   string="Phòng hiện tại"
+                                   readonly="1"/>
+                        </list>
+                    </field>
+
+                    <!-- Ghi chú hướng dẫn -->
+                    <div class="alert alert-secondary mt-3" role="alert">
+                        <strong>
+                            <i class="fa fa-lightbulb-o me-1"/>
+                            Hướng dẫn:
+                        </strong>
+                        <ul class="mb-0 mt-1">
+                            <li>
+                                <strong>Chuyển sang phòng (có slot trống):</strong>
+                                Giữ các ứng viên cần chuyển → chọn phòng đích → Xác nhận.
+                                Phòng cũ tự động được cập nhật.
+                            </li>
+                            <li>
+                                <strong>Hoán đổi 2 ứng viên:</strong>
+                                Xóa bớt dòng để còn đúng 2 ứng viên ở 2 phòng khác nhau → Xác nhận.
+                            </li>
+                            <li class="text-muted">
+                                <i class="fa fa-plus-circle me-1"/>
+                                Bạn cũng có thể <strong>thêm dòng mới</strong> để bổ sung ứng viên từ phòng khác.
+                            </li>
+                        </ul>
+                    </div>
+
+                </sheet>
+
+                <footer>
+                    <button name="action_confirm_swap"
+                            string="Xác nhận hoán đổi"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-exchange"
+                            data-hotkey="q"/>
+                    <button string="Hủy"
+                            class="btn-secondary"
+                            special="cancel"
+                            data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================
+         SERVER ACTION: Binding vào List View của hr.applicant
+         (xuất hiện trong menu Action khi chọn ứng viên)
+    ============================================================ -->
+    <record id="action_swap_room_server" model="ir.actions.server">
+        <field name="name">Swap / Hoán đổi phòng KTX</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if env.user.has_group('vlx_ktx.group_vlx_accounting') and not env.is_admin():
+    raise UserError('Nhóm Kế toán không có quyền hoán đổi phòng KTX!')
+if not (env.user.has_group('vlx_ktx.group_vlx_hr_ktx_manager') or env.user.has_group('base.group_system') or env.is_admin()):
+    raise UserError('Chỉ Quản lý KTX mới có quyền thực hiện Swap phòng!')
+action = {
+    'name': 'Swap / Hoán đổi phòng KTX',
+    'type': 'ir.actions.act_window',
+    'res_model': 'swap.room.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {'active_ids': records.ids},
+}
+        </field>
+    </record>
+
+</odoo>

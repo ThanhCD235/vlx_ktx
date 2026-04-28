@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View danh sách phòng trống hoàn toàn -->
+    <record id="view_ktx_empty_rooms_list" model="ir.ui.view">
+        <field name="name">hr.applicant.category.empty.list</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <list string="Phòng trống hoàn toàn" decoration-success="vacancy == max_capacity">
+                <field name="name" string="Số phòng"/>
+                <field name="x_ktx_location" string="Khu vực"/>
+                <field name="x_studio_loai_phong" string="Giới tính"/>
+                <field name="max_capacity" string="Sức chứa"/>
+                <field name="vacancy" string="Số chỗ trống"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Hành động: Chỉ hiện phòng có vacancy == max_capacity -->
+    <record id="action_ktx_empty_rooms" model="ir.actions.act_window">
+        <field name="name">Phòng trống hoàn toàn</field>
+        <field name="res_model">hr.applicant.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_empty', '=', True)]</field>
+        <field name="context">{'search_default_group_by_location': 1}</field>
+        <field name="view_id" ref="view_ktx_empty_rooms_list"/>
+    </record>
+
+</odoo>

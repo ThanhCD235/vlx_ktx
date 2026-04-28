@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==========================================
+         PHẦN 1: ĐỊNH NGHĨA CÁC HÀNH ĐỘNG (ACTIONS)
+         Phải định nghĩa trước khi Menu gọi tới
+         ========================================== -->
+
+    <!-- Hành động cho Báo cáo Năng lực (4.1) -->
+    <!-- (Action này đã có trong ktx_capacity_report_views.xml, 
+         nhưng để an toàn ta có thể khai báo Menu tại đây) -->
+
+    <!-- Hành động cho Báo cáo Quân số (4.2) -->
+    <record id="action_ktx_personnel_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo Quân số theo Đơn hàng</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id" ref="view_hr_applicant_personnel_pivot"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Thống kê quân số Nam/Nữ và tình trạng lưu trú KTX theo từng đơn hàng/vị trí.
+            </p>
+        </field>
+    </record>
+
+    <!-- Hành động cho Mật độ cư trú (4.2) -->
+    <record id="action_ktx_occupancy_density" model="ir.actions.act_window">
+        <field name="name">Mật độ cư trú</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="domain">[('x_is_assigned_to_room', '=', True), ('x_working_company_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Phân tích tỷ lệ phân bổ cư dân KTX theo từng công ty (Job Position).
+            </p>
+        </field>
+    </record>
+
+    <record id="action_ktx_occupancy_density_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_hr_applicant_occupancy_graph"/>
+        <field name="act_window_id" ref="action_ktx_occupancy_density"/>
+    </record>
+
+    <record id="action_ktx_occupancy_density_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_hr_applicant_occupancy_pivot"/>
+        <field name="act_window_id" ref="action_ktx_occupancy_density"/>
+    </record>
+
+    <!-- Hành động: Đối soát chéo (4.2) -->
+    <record id="action_ktx_discrepancy_report" model="ir.actions.act_window">
+        <field name="name">Đối soát chéo KTX</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_ktx_is_discrepancy', '=', True)]</field>
+        <field name="view_id" ref="view_hr_applicant_discrepancy_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cảnh báo những trường hợp hưởng phụ cấp "Tự túc" nhưng vẫn có tên trong danh sách phòng KTX.
+            </p>
+        </field>
+    </record>
+
+    <!-- ==========================================
+         PHẦN 2: CẤU TRÚC MENU (MENU STRUCTURE)
+         ========================================== -->
+
+    <!-- Menu gốc: Zone -->
+    <menuitem id="menu_ktx_zone_root" 
+              name="Zone" 
+              sequence="5"
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,vlx_ktx.group_vlx_hr_ktx_area_manager,vlx_ktx.group_vlx_hr_recruitment,vlx_ktx.group_vlx_accounting,base.group_system"/>
+
+    <!-- Nhóm Menu Báo cáo & Năng lực (4.1) -->
+    <menuitem id="menu_ktx_report_group" 
+              name="Báo cáo &amp; Năng lực" 
+              parent="menu_ktx_zone_root" 
+              sequence="10"
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,vlx_ktx.group_vlx_hr_ktx_area_manager,vlx_ktx.group_vlx_hr_recruitment,vlx_ktx.group_vlx_accounting,base.group_system"/>
+
+    <menuitem id="menu_ktx_capacity_report" 
+              name="Quỹ giường trống Real-time" 
+              parent="menu_ktx_report_group" 
+              action="action_ktx_capacity_report" 
+              sequence="10"/>
+
+    <menuitem id="menu_ktx_empty_rooms" 
+              name="Phòng trống hoàn toàn" 
+              parent="menu_ktx_report_group" 
+              action="action_ktx_empty_rooms" 
+              sequence="20"/>
+
+    <menuitem id="menu_ktx_sla_alert" 
+              name="Cảnh báo tồn (SLA)" 
+              parent="menu_ktx_report_group" 
+              action="action_ktx_sla_alert" 
+              sequence="30"/>
+
+    <!-- Nhóm Menu Quân số & Đơn hàng (4.2) -->
+    <menuitem id="menu_ktx_personnel_group" 
+              name="Thống kê Quân số &amp; Đơn hàng" 
+              parent="menu_ktx_zone_root" 
+              sequence="20"
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,vlx_ktx.group_vlx_hr_ktx_area_manager,vlx_ktx.group_vlx_hr_recruitment,vlx_ktx.group_vlx_accounting,base.group_system"/>
+
+    <menuitem id="menu_ktx_personnel_report" 
+              name="Báo cáo Quân số theo Đơn hàng" 
+              parent="menu_ktx_personnel_group" 
+              action="action_ktx_personnel_report" 
+              sequence="10"/>
+
+    <menuitem id="menu_ktx_discrepancy_report" 
+              name="Đối soát chéo KTX" 
+              parent="menu_ktx_personnel_group" 
+              action="action_ktx_discrepancy_report" 
+              sequence="20"/>
+
+    <menuitem id="menu_ktx_occupancy_density" 
+              name="Mật độ cư trú" 
+              parent="menu_ktx_personnel_group" 
+              action="action_ktx_occupancy_density" 
+              sequence="30"/>
+
+    <!-- Nhóm Menu Quyết toán Tài chính (4.3) -->
+    <menuitem id="menu_ktx_finance_group" 
+              name="Quyết toán Tài chính" 
+              parent="menu_ktx_zone_root" 
+              sequence="30"
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,vlx_ktx.group_vlx_hr_ktx_area_manager,vlx_ktx.group_vlx_hr_recruitment,vlx_ktx.group_vlx_accounting,base.group_system"/>
+
+    <menuitem id="menu_ktx_utility_reading" 
+              name="Tiền điện nước" 
+              parent="menu_ktx_finance_group" 
+              action="vlx_ktx.action_vlx_ktx_room_tags" 
+              sequence="10"/>
+
+    <menuitem id="menu_ktx_utility_history" 
+              name="Lịch sử chốt số" 
+              parent="menu_ktx_finance_group" 
+              action="action_ktx_utility_history_hierarchical" 
+              sequence="20"/>
+</odoo>

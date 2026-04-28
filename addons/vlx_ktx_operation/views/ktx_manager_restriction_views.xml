@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+        CHIẾN LƯỢC WHITELIST: 
+        1. MẶC ĐỊNH KHÓA tính năng Tạo/Sửa/Xóa cho TẤT CẢ người dùng.
+        2. CHỈ MỞ LẠI cho nhóm Nhân viên Sale (group_vlx_sale_staff) và Administator.
+        3. TẤT CẢ nhóm Quản lý KTX (manager + area_manager) đều chỉ được ĐỌC hồ sơ ứng viên.
+        Đảm bảo đúng yêu cầu "Chỉ nhân viên sale được quyền ghi và sửa".
+    -->
+
+    <!-- 1. Form View hr.applicant -->
+    <record id="view_hr_applicant_form_whitelist_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.form.whitelist.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <!-- Khóa mặc định -->
+            <xpath expr="." position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="edit">0</attribute>
+                <attribute name="delete">0</attribute>
+            </xpath>
+            <!-- Mở cho Sales & Admin -->
+            <xpath expr="." position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="create">1</attribute>
+                <attribute name="edit">1</attribute>
+                <attribute name="delete">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. List View hr.applicant (view_tree_activity) -->
+    <record id="view_hr_applicant_list_whitelist_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.list.whitelist.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_tree_activity"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <xpath expr="." position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="delete">0</attribute>
+                <attribute name="import">0</attribute>
+                <attribute name="edit">0</attribute>
+            </xpath>
+            <xpath expr="." position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="create">1</attribute>
+                <attribute name="delete">1</attribute>
+                <attribute name="import">1</attribute>
+                <attribute name="edit">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 3. List View hr.applicant (crm_case_tree_view_job) -->
+    <record id="view_hr_applicant_list_job_whitelist_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.list.job.whitelist.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <xpath expr="." position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="delete">0</attribute>
+                <attribute name="import">0</attribute>
+                <attribute name="edit">0</attribute>
+            </xpath>
+            <xpath expr="." position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="create">1</attribute>
+                <attribute name="delete">1</attribute>
+                <attribute name="import">1</attribute>
+                <attribute name="edit">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 4. Kanban View hr.applicant -->
+    <record id="view_hr_applicant_kanban_whitelist_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.kanban.whitelist.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <xpath expr="." position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="quick_create">0</attribute>
+            </xpath>
+            <xpath expr="." position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="create">1</attribute>
+                <attribute name="quick_create">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="rule_hr_applicant_ktx_operation_global_strict" model="ir.rule">
+        <field name="name">Global Strict KTX Operation Visibility</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">
+            [(1, '=', 1)] if user.has_group('base.group_system') else (
+                [('x_ktx_site_id', 'in', user.x_ktx_site_ids.ids)] if user.x_ktx_site_ids else (
+                    ['|', ('x_ktx_location', 'in', user.x_ktx_location_ids.mapped('code')), ('x_working_company_id.location_id', 'in', user.x_ktx_location_ids.mapped('code'))] if user.x_ktx_location_ids else [(1, '=', 1)]
+                )
+            )
+        </field>
+    </record>
+
+    <!-- ===== KHÓA EDIT CHO CÁC VIEW TỰ ĐỊNH NGHĨA TRONG vlx_ktx_operation ===== -->
+    <!-- Các view này không kế thừa từ hr_recruitment nên whitelist trên không tác dụng -->
+
+    <!-- 5. Danh sách ứng viên phỏng vấn (view_hr_applicant_interview_tree) -->
+    <record id="view_hr_applicant_interview_tree_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.interview.tree.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="vlx_ktx_operation.view_hr_applicant_interview_tree"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="edit">0</attribute>
+            </xpath>
+            <xpath expr="//list" position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="edit">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 6. Danh sách đã đi làm (Không ở KTX) (view_hr_applicant_not_stay_ktx_handed_over_tree) -->
+    <record id="view_hr_applicant_not_stay_handed_over_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.not.stay.handed.over.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="vlx_ktx_operation.view_hr_applicant_not_stay_ktx_handed_over_tree"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="edit">0</attribute>
+            </xpath>
+            <xpath expr="//list" position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="edit">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 7. Danh sách đã nghỉ việc (view_hr_applicant_retired_tree) -->
+    <record id="view_hr_applicant_retired_tree_restriction" model="ir.ui.view">
+        <field name="name">hr.applicant.retired.tree.restriction</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="vlx_ktx_operation.view_hr_applicant_retired_tree"/>
+        <field name="priority">9999</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="edit">0</attribute>
+                <attribute name="delete">0</attribute>
+            </xpath>
+            <xpath expr="//list" position="attributes" groups="vlx_ktx.group_vlx_sale_staff,base.group_system,base.group_erp_manager">
+                <attribute name="edit">1</attribute>
+                <attribute name="delete">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <!-- 8. Kanban - Khóa kéo thả stage cho Quản lý KTX / Khu vực (Recruitment > Job Positions) -->
+    <!-- Nhóm ktx_manager đã tự nhiên không kéo thả được vì write=0 ở model level -->
+    <!-- area_manager có write=1 nên cần khóa riêng qua view -->
+    <!-- ĐÃ GỠ BỎ XML VÌ CÓ XUNG ĐỘT VỚI ADMIN. HIỆN TẠI ĐÃ KHÓA QUA PYTHON TRONG models.py -->
+</odoo>

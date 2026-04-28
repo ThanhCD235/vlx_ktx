@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_applicant_not_stay_ktx_handed_over_tree" model="ir.ui.view">
+        <field name="name">hr.applicant.not.stay.ktx.handed.over.tree</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list string="Đã đi làm (Không ở KTX)" create="0" edit="1" js_class="vlx_applicant_list_custom">
+                <header>
+                    <!-- Button này sẽ tự động vào menu Actions trong Odoo 17 khi chọn nhiều bản ghi -->
+                    <!-- Dùng invisible để đảm bảo nó chỉ hiện khi đúng context -->
+
+                </header>
+                <field name="x_working_company_id" string="Tên cty"/>
+                <field name="partner_name" string="Họ tên"/>
+                <field name="x_gender" string="Giới Tính"/>
+                <field name="x_identification_id" string="Số CCCD"/>
+                <field name="partner_phone" string="Phone"/>
+                <field name="x_birthday" string="Ngày sinh"/>
+                <field name="x_interview_date" string="Ngày phỏng vấn"/>
+                <field name="x_start_working_date" string="Ngày vào làm"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_not_stay_ktx_handed_over_search" model="ir.ui.view">
+        <field name="name">hr.applicant.not.stay.ktx.handed.over.search</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Đã đi làm">
+                <field name="x_identification_id" string="Số CCCD" filter_domain="[('x_identification_id', 'ilike', self)]"/>
+                <field name="partner_name" string="Họ tên hoặc CCCD" filter_domain="['|', ('partner_name', 'ilike', self), ('x_identification_id', 'ilike', self)]"/>
+                <field name="partner_phone" string="Số điện thoại"/>
+                <field name="x_working_company_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Tên cty" name="group_x_working_company_id" context="{'group_by': 'x_working_company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ktx_not_stay_ktx_applicant" model="ir.actions.act_window">
+        <field name="name">Không ở KTX (Tất cả)</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_stay_ktx', '=', 'no')]</field>
+        <field name="context">{'create': False, 'is_ktx_operation_menu': True}</field>
+        <field name="view_id" ref="view_hr_applicant_not_interviewed_tree"/>
+    </record>
+
+    <record id="action_ktx_not_stay_ktx_handed_over" model="ir.actions.act_window">
+        <field name="name">Đã đi làm</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_stay_ktx', '=', 'no'), ('x_is_handed_over', '=', True)]</field>
+        <field name="context">{'create': False, 'search_default_group_x_working_company_id': 1, 'handed_over_only': 1, 'is_ktx_operation_menu': True}</field>
+        <field name="search_view_id" ref="view_hr_applicant_not_stay_ktx_handed_over_search"/>
+        <field name="view_id" ref="view_hr_applicant_not_stay_ktx_handed_over_tree"/>
+    </record>
+
+    <record id="action_ktx_not_stay_ktx_not_handed_over" model="ir.actions.act_window">
+        <field name="name">Chưa đi làm</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_stay_ktx', '=', 'no'), ('x_is_handed_over', '=', False)]</field>
+        <field name="context">{'create': False, 'is_ktx_operation_menu': True}</field>
+        <field name="view_id" ref="view_hr_applicant_not_interviewed_tree"/>
+    </record>
+
+    <menuitem id="menu_ktx_operation_root" 
+              name="Danh sách ứng viên" 
+              sequence="5" 
+              groups="vlx_ktx.group_vlx_hr_ktx_area_manager,vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"/>
+
+    <menuitem id="menu_ktx_waiting_approval" 
+              name="Chờ Duyệt" 
+              parent="menu_ktx_operation_root" 
+              action="action_ktx_waiting_approval" 
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"
+              sequence="10"/>
+
+    <record id="menu_ktx_waiting_room" model="ir.ui.menu">
+        <field name="name">Chờ xếp phòng (Cũ)</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <menuitem id="menu_ktx_waiting_room_v2" 
+              name="Chờ xếp phòng" 
+              parent="menu_ktx_operation_root" 
+              action="action_ktx_waiting_room" 
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"
+              sequence="12"/>
+
+    <menuitem id="menu_ktx_interviewed_applicant" 
+              name="Đã phỏng vấn" 
+              parent="menu_ktx_operation_root" 
+              sequence="20"/>
+              
+    <menuitem id="menu_ktx_interviewed_passed" 
+              name="Đậu" 
+              parent="menu_ktx_interviewed_applicant" 
+              action="action_ktx_interviewed_passed" 
+              sequence="1"/>
+              
+    <menuitem id="menu_ktx_interviewed_failed" 
+              name="Không đậu" 
+              parent="menu_ktx_interviewed_applicant" 
+              action="action_ktx_interviewed_failed" 
+              sequence="2"/>
+              
+    <menuitem id="menu_ktx_interviewed_waiting" 
+              name="Chờ kết quả" 
+              parent="menu_ktx_interviewed_applicant" 
+              action="action_ktx_interviewed_waiting" 
+              sequence="3"/>
+
+    <menuitem id="menu_ktx_not_interviewed_applicant" 
+              name="Chưa phỏng vấn" 
+              parent="menu_ktx_operation_root" 
+              action="action_ktx_not_interviewed_applicant" 
+              sequence="15"/>
+
+    <menuitem id="menu_ktx_not_stay_ktx_applicant" 
+              name="Không ở KTX" 
+              parent="menu_ktx_operation_root" 
+              sequence="25"/>
+
+    <menuitem id="menu_ktx_not_stay_ktx_handed_over" 
+              name="Đã đi làm" 
+              parent="menu_ktx_not_stay_ktx_applicant" 
+              action="action_ktx_not_stay_ktx_handed_over" 
+              sequence="1"/>
+
+    <menuitem id="menu_ktx_not_stay_ktx_not_handed_over" 
+              name="Chưa đi làm" 
+              parent="menu_ktx_not_stay_ktx_applicant" 
+              action="action_ktx_not_stay_ktx_not_handed_over" 
+              sequence="2"/>
+
+    <menuitem id="menu_ktx_not_stay_ktx_all" 
+              name="Tất cả (Không ở KTX)" 
+              parent="menu_ktx_not_stay_ktx_applicant" 
+              action="action_ktx_not_stay_ktx_applicant" 
+              sequence="10"/>
+
+    <menuitem id="menu_ktx_retired_applicant" 
+              name="Đã nghỉ việc" 
+              parent="menu_ktx_operation_root" 
+              action="action_ktx_retired_applicant" 
+              sequence="30"/>
+
+    <!-- Request 5: Ẩn module Chính sách đơn hàng đối với Quản lý KTX / Khu vực -->
+    <!-- Bằng cách giới hạn menu này chỉ cho Duyệt và Admin (Khu vực không có Duyệt) -->
+    <record id="chinh_sach_don_hang.menu_chinh_sach_don_hang_root" model="ir.ui.menu">
+        <field name="name">Chính sách đơn hàng</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_system'), ref('vlx_ktx.group_vlx_hr_ktx_manager'), ref('vlx_ktx.group_vlx_sale_staff')])]"/>
+    </record>
+
+    <!-- Request 4: Đảm bảo tất cả quyền quản lý KTX đều thấy module Quản lý Vật tư -->
+    <record id="vlx_ktx_equipment.menu_vlx_equipment_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('vlx_ktx.group_vlx_hr_ktx_area_manager')), (4, ref('vlx_ktx.group_vlx_hr_ktx_manager'))]"/>
+    </record>
+</odoo>

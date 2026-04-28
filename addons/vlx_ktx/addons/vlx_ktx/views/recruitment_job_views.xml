@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="vlx_ktx_hr_job_kanban_hide_stage_boxes" model="ir.ui.view">
+        <field name="name">hr.job.kanban.hide.stage.boxes</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.view_hr_job_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='kanban_boxes']" position="replace"/>
+        </field>
+    </record>
+</odoo>

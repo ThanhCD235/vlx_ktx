@@ -1,0 +1,17 @@
+.o_view_nocontent {
+    display: none !important;
+}
+
+.o_view_nocontent .o_view_nocontent_smiling_face::before,
+.o_view_nocontent .o_view_nocontent_smiling_face::after,
+.o_view_nocontent .o_view_nocontent_smiling_face i,
+.o_view_nocontent .o_view_nocontent_smiling_face .fa,
+.o_view_nocontent .o_view_nocontent_smiling_face .oi {
+    display: none !important;
+    content: none !important;
+}
+
+/* Ẩn nút Export trong Cog Menu cho model ktx.utility.reading.room */
+body.vlx_hide_utility_export .o_cog_menu .o_list_export_xlsx {
+    display: none !important;
+}

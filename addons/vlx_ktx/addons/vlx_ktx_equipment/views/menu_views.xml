@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_vlx_equipment_root" 
+              name="Quản lý Vật tư" 
+              sequence="15"
+              groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"/>
+
+    <!-- Hành động dể mở danh sách ứng viên (đã lọc ở KTX) -->
+    <record id="action_vlx_equipment_applicant" model="ir.actions.act_window">
+        <field name="name">Cấp đồ cho lao động</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_stay_ktx', '=', 'yes')]</field>
+        <field name="view_id" ref="view_hr_applicant_equipment_tree"/>
+        <field name="search_view_id" ref="view_hr_applicant_equipment_search"/>
+    </record>
+
+    <!-- Sub Menus -->
+    <menuitem id="menu_vlx_equipment_applicant" 
+              name="Cấp đồ cho lao động" 
+              parent="menu_vlx_equipment_root" 
+              action="action_vlx_equipment_applicant" 
+              sequence="10"/>
+
+    <menuitem id="menu_vlx_equipment_schedule" 
+              name="Lịch cấp đồ" 
+              parent="menu_vlx_equipment_root" 
+              action="action_vlx_equipment_schedule" 
+              sequence="20"/>
+              
+    <menuitem id="menu_vlx_equipment_receipt" 
+              name="Xác nhận &amp; Minh chứng" 
+              parent="menu_vlx_equipment_root" 
+              action="action_vlx_equipment_receipt" 
+              sequence="30"/>
+
+</odoo>

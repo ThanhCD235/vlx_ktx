@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View Pivot cho Năng lực KTX -->
+    <record id="view_ktx_room_capacity_pivot" model="ir.ui.view">
+        <field name="name">ktx.report.capacity.pivot</field>
+        <field name="model">ktx.report.capacity</field>
+        <field name="arch" type="xml">
+            <pivot string="Thống kê Quỹ giường">
+                <field name="x_ktx_location" type="row"/>
+                <field name="x_studio_loai_phong" type="row"/>
+                <field name="vacancy" type="measure"/>
+                <field name="max_capacity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ktx_room_capacity_graph" model="ir.ui.view">
+        <field name="name">ktx.report.capacity.graph</field>
+        <field name="model">ktx.report.capacity</field>
+        <field name="arch" type="xml">
+            <graph string="Biểu đồ Quỹ giường" type="bar" stacked="True" sample="1">
+                <field name="x_ktx_location"/>
+                <field name="vacancy" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Biểu đồ phân bổ cư dân KTX (Năng lực) -->
+    <record id="view_ktx_room_capacity_search" model="ir.ui.view">
+        <field name="name">ktx.report.capacity.search</field>
+        <field name="model">ktx.report.capacity</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Quỹ giường">
+                <field name="x_ktx_location" string="Khu vực"/>
+                <field name="x_studio_loai_phong" string="Giới tính"/>
+                <separator/>
+                <filter string="🏢 Nội Hoàng" name="filter_noi_hoang" domain="[('x_ktx_location', '=', 'noi_hoang')]"/>
+                <filter string="🏢 Quế Võ 3" name="filter_que_vo_3" domain="[('x_ktx_location', '=', 'que_vo_3')]"/>
+                <filter string="🏢 Yên Lư" name="filter_yen_lu" domain="[('x_ktx_location', '=', 'yen_lu')]"/>
+                <separator/>
+                <filter string="🧍 Nam" name="filter_male" domain="[('x_studio_loai_phong', '=', 'male')]"/>
+                <filter string="🧍 Nữ" name="filter_female" domain="[('x_studio_loai_phong', '=', 'female')]"/>
+                <separator/>
+                <filter string="✅ Còn chỗ" name="filter_has_vacancy" domain="[('vacancy', '>', 0)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Khu vực" name="group_location" context="{'group_by': 'x_ktx_location'}"/>
+                    <filter string="Giới tính" name="group_gender" context="{'group_by': 'x_studio_loai_phong'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Hành động cho Báo cáo Năng lực -->
+    <record id="action_ktx_capacity_report" model="ir.actions.act_window">
+        <field name="name">Quỹ giường trống Real-time</field>
+        <field name="res_model">ktx.report.capacity</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'pivot_row_groupby': ['x_ktx_location', 'x_studio_loai_phong'], 'pivot_measures': ['vacancy', 'max_capacity']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Xem thống kê số giường còn trống theo từng Zone và Giới tính.
+            </p>
+        </field>
+    </record>
+
+</odoo>
+

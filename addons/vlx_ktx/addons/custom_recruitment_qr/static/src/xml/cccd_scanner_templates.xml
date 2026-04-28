@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="custom_recruitment_qr.CCCDScannerAction">
+        <div class="o_cccd_scanner_container">
+
+            <!-- Header -->
+            <div class="cccd-header">
+                <i class="fa fa-qrcode cccd-header__icon"/>
+                <span>Quét Căn Cước Công Dân</span>
+            </div>
+
+            <!-- Viewport: Video màu thật + Overlay Reticle -->
+            <div class="cccd-viewport">
+
+                <!-- Video stream: HIỂN THỊ MÀU BÌNH THƯỜNG cho người dùng -->
+                <video t-ref="video" autoplay="true" playsinline="true" muted="true" class="cccd-video"/>
+
+                <!-- Canvas ẨN: chỉ dùng để lấy frame decode, không hiển thị -->
+                <canvas t-ref="canvas" class="cccd-canvas-hidden"/>
+
+                <!-- Overlay: Targeting Reticle trên nền tối -->
+                <div class="cccd-overlay">
+                    <!-- 4 góc khung nhắm -->
+                    <div t-att-class="'cccd-reticle' + (state.locked ? ' cccd-reticle--locked' : '')">
+                        <div class="cccd-reticle__corner cccd-reticle__corner--tl"/>
+                        <div class="cccd-reticle__corner cccd-reticle__corner--tr"/>
+                        <div class="cccd-reticle__corner cccd-reticle__corner--bl"/>
+                        <div class="cccd-reticle__corner cccd-reticle__corner--br"/>
+                        <!-- Scan line chỉ khi đang quét và chưa lock -->
+                        <div t-if="state.scanning and !state.locked" class="cccd-scan-line"/>
+                        <!-- Lock flash khi nhận diện thành công -->
+                        <div t-if="state.locked" class="cccd-lock-flash"/>
+                    </div>
+                </div>
+
+                <!-- Hint text trong viewport -->
+                <div t-if="state.scanning and !state.locked" class="cccd-hint">
+                    Hướng camera vào mã QR mặt sau thẻ · 10–15cm
+                </div>
+            </div>
+
+            <!-- Status bar -->
+            <div t-att-class="'cccd-status ' + (state.locked ? 'cccd-status--success' : 'cccd-status--scanning')">
+                <span t-if="!state.locked" class="fa fa-spinner fa-spin cccd-status__icon"/>
+                <span t-if="state.locked" class="fa fa-check-circle cccd-status__icon"/>
+                <t t-esc="state.statusText"/>
+            </div>
+
+            <!-- Error -->
+            <div t-if="state.error" class="cccd-error">
+                <i class="fa fa-warning"/> <t t-esc="state.error"/>
+            </div>
+
+            <!-- Fallback sau 15s -->
+            <div t-if="state.showFallbackBtn and state.scanning" class="cccd-fallback">
+                <button class="btn btn-warning btn-sm" t-on-click="enableFileScan">
+                    <i class="fa fa-image"/> Chụp / Chọn ảnh thẻ
+                </button>
+                <div class="cccd-fallback__hint">Camera khó nhận diện? Thử chụp ảnh rõ nét.</div>
+            </div>
+
+            <!-- Vùng file scanner fallback -->
+            <div id="qr-file-reader" style="margin:8px auto; max-width:350px;"/>
+
+            <!-- Action Bar: Flash + Đóng -->
+            <div class="cccd-action-bar">
+                <!-- Nút Flash (chỉ hiện nếu thiết bị hỗ trợ) -->
+                <button t-if="state.torchSupported"
+                        t-att-class="'cccd-btn-torch ' + (state.torchOn ? 'cccd-btn-torch--on' : '')"
+                        t-on-click="toggleTorch">
+                    <i t-att-class="'fa ' + (state.torchOn ? 'fa-bolt' : 'fa-bolt')"/>
+                    <span t-if="!state.torchOn">Flash</span>
+                    <span t-if="state.torchOn">Tắt Flash</span>
+                </button>
+
+                <button class="cccd-btn-close" t-on-click="closeScanner">
+                    <i class="fa fa-times"/> Đóng
+                </button>
+            </div>
+
+        </div>
+    </t>
+</templates>

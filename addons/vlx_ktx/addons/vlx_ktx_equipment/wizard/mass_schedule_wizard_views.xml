@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vlx_equipment_mass_schedule_wizard_form" model="ir.ui.view">
+        <field name="name">vlx.equipment.mass.schedule.wizard.form</field>
+        <field name="model">vlx.equipment.mass.schedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xếp lịch cấp đồ hàng loạt">
+                <sheet>
+                    <group>
+                        <field name="date" string="Chọn ngày cấp đồ"/>
+                    </group>
+                    <group string="Nhân sự được chọn">
+                        <field name="applicant_ids" widget="many2many_tags" readonly="1"/>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Hệ thống sẽ tự động tìm hoặc tạo mới "Lịch cấp đồ" cho ngày anh chọn.
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_apply" string="Xác nhận Xếp lịch" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Server Action để binding vào Menu Actions của List View -->
+    <record id="action_vlx_equipment_mass_schedule_server" model="ir.actions.server">
+        <field name="name">Xếp lịch cấp đồ</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if env.user.has_group('vlx_ktx.group_vlx_accounting') and not env.is_admin():
+    raise UserError('Nhóm Kế toán không có quyền Xếp lịch cấp đồ!')
+if env.user.has_group('vlx_ktx.group_vlx_sale_staff') and not env.is_admin():
+    raise UserError('Role Sale không có quyền Xếp lịch cấp đồ!')
+action = {
+    'name': 'Xếp lịch cấp đồ hàng loạt',
+    'type': 'ir.actions.act_window',
+    'res_model': 'vlx.equipment.mass.schedule.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {'active_ids': records.ids}
+}
+        </field>
+    </record>
+</odoo>

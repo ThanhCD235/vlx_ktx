@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="policy_luxshare_quang_chau" model="order.policy">
+            <field name="name">LUXSHARE - QUANG CHÂU</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG LUXSHARE QUANG CHÂU Từ 4/4 - 30/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN Quang châu - Bắc Ninh</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Chế độ NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Lương cơ bản: 5.700.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp nhà ở: 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp chuyên cần: 400.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp xăng xe: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp kim loại: 200.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Thâm niên: 100.000 - 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Tiền ăn: 1.170.000đ</p>
+                                <p style="margin: 0;">Có KTX và xe đưa đón từ KTX đến công ty làm việc</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Công việc</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                Sản xuất ,lắp ráp linh kiện điện tử tai nghe, cáp sạc...
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Độ tuổi</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                đủ 18 - 45
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Hồ Sơ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">TH: Có cccd gốc:</p>
+                                <p style="margin: 0 0 5px 0;">01 bản cccd photo nếu chưa có thẻ VCB, BIDV</p>
+                                <p style="margin: 0 0 10px 0;">01 ảnh thẻ</p>
+                                <p style="margin: 0 0 5px 0;">TH mất cccd và đang làm lại:</p>
+                                <p style="margin: 0 0 5px 0;">02 bản cccd photo</p>
+                                <p style="margin: 0;">02 ảnh thẻ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Điều kiện Lao động cũ quay lại</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                17 ngày từ ngày cắt hệ thống
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Loại hợp đồng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                chính thức dài hạn
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Thưởng NLĐ dài hạn</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>NHÀ MÁY QUANG CHÂU 1: 6TR/78 ngày công.</strong></p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 26 ngày công cộng dồn thưởng : 2.000.0000Đ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 52 ngày công cộng dồn thưởng : 2.000.0000Đ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 78 ngày công cộng dồn thưởng : 2.000.0000Đ</p>
+                                <p style="margin: 0 0 5px 0; color: red;">=&gt; Điều kiện NLĐ nhận thưởng : Tại thời điểm phát thưởng NLĐ vẫn đang làm việc.</p>
+                                <p style="margin: 0 0 5px 0; color: red;">nếu NLĐ nghỉ việc trước ngày phát thưởng sẽ không được nhận khoản thưởng khích lệ này</p>
+                                <p style="margin: 0; color: red;">Lao động nghỉ việc chưa đủ 90 ngày quay lại sẽ không có thưởng.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">GREENWORLD thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>1.Hỗ trợ KTX và xe đưa đón hoặc trọ ngoài: 2.4TR/3 Tháng.</strong></p>
+                                <p style="margin: 0 0 5px 0;">1.1 Miễn phí trong 3 tháng( không bao gồm tiền điện,nước,tạm trú,phí sinh hoạt)</p>
+                                <p style="margin: 0 0 5px 0;">2.2 Lao động trọ ngoài hỗ trợ 800.000 VNĐ/ Tháng( hỗ trợ 3 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động tại chức đủ tháng và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gia chi trả : Ngày 25 hàng tháng.</p>
+                                <p style="margin: 0;"><strong>TỔNG THƯỞNG GW: 2.400.000VND/3 THÁNG</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Quản lí đơn hàng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Ms.Hồng - 0398161908</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+
+        <record id="policy_luxshare_van_trung" model="order.policy">
+            <field name="name">LUXSHARE - VÂN TRUNG</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG LUXSHARE VÂN TRUNG TỪ 4/4 - 30/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN Vân Trung - P.Nếnh - Bắc Ninh</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Chế độ NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Lương cơ bản: 5.700.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp nhà ở: 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp chuyên cần: 400.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp xăng xe: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp kim loại: 200.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Thâm niên: 100.000 - 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Tiền ăn: 1.170.000đ</p>
+                                <p style="margin: 0;">Có KTX và xe đưa đón từ KTX đến công ty làm việc</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Công việc</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                Sản xuất ,lắp ráp linh kiện điện tử tai nghe, cáp sạc...
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Độ tuổi</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                đủ 18 - 45
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Hồ Sơ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">TH: Có cccd gốc:</p>
+                                <p style="margin: 0 0 5px 0;">01 bản cccd photo nếu chưa có thẻ VCB, BIDV</p>
+                                <p style="margin: 0 0 10px 0;">01 ảnh thẻ</p>
+                                <p style="margin: 0 0 5px 0;">TH mất cccd và đang làm lại:</p>
+                                <p style="margin: 0 0 5px 0;">02 bản cccd photo</p>
+                                <p style="margin: 0;">02 ảnh thẻ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Điều kiện Lao động cũ quay lại</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                17 ngày từ ngày cắt hệ thống
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Loại hợp đồng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                chính thức dài hạn
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">LUXSHARE Thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>NHÀ MÁY VÂN TRUNG: 6TR/78 ngày công.</strong></p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 26 ngày công cộng dồn thưởng : 2.000.0000Đ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 52 ngày công cộng dồn thưởng : 2.000.0000Đ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 78 ngày công cộng dồn thưởng : 2.000.0000Đ</p>
+                                <p style="margin: 0 0 5px 0; color: red;">=&gt; Điều kiện NLĐ nhận thưởng : Tại thời điểm phát thưởng NLĐ vẫn đang làm việc.</p>
+                                <p style="margin: 0 0 5px 0; color: red;">nếu NLĐ nghỉ việc trước ngày phát thưởng sẽ không được nhận khoản thưởng khích lệ này</p>
+                                <p style="margin: 0; color: red;">Lao động nghỉ việc chưa đủ 90 ngày quay lại sẽ không có thưởng.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">GREENWORLD thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>1.Hỗ trợ KTX và xe đưa đón hoặc trọ ngoài: 2.4TR/3 Tháng.</strong></p>
+                                <p style="margin: 0 0 5px 0;">1.1 Miễn phí trong 3 tháng( không bao gồm tiền điện,nước,tạm trú,phí sinh hoạt)</p>
+                                <p style="margin: 0 0 5px 0;">2.2 Lao động trọ ngoài hỗ trợ 800.000 VNĐ/ Tháng( hỗ trợ 3 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động tại chức đủ tháng và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gia chi trả : Ngày 25 hàng tháng.</p>
+                                <p style="margin: 0;"><strong>TỔNG THƯỞNG GW: 2.400.000VND/3 THÁNG</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Quản lí đơn hàng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Ms.Lan Anh - 0967924363</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+
+        <record id="policy_wistron" model="order.policy">
+            <field name="name">WISTRON</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG WISTRON TỪ 1/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN ĐỒNG VĂN 3 - P.TIÊN NỘI - NINH BÌNH</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Chế độ NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Lương cơ bản: 5.600.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp nhà ở: 400.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp chuyên cần: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp xăng xe: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Trợ cấp tay nghề 400-1.6tr( chỉ áp dụng lao động chính thức)</p>
+                                <p style="margin: 0 0 5px 0;">Cơm ca miễn phí tại công ty</p>
+                                <p style="margin: 0;">Công ty có KTX và xe đưa đón từ KTX đến công ty làm việc</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Công việc</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                Sản xuất ,lắp ráp linh kiện điện tử máy tính,laptop...
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Độ tuổi</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                18- 45
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Hồ Sơ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">SYLL Công chứng</p>
+                                <p style="margin: 0 0 5px 0;">CCCD 3 bản công chứng</p>
+                                <p style="margin: 0;">1 ảnh thẻ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Điều kiện Lao động cũ quay lại</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                1 tháng sau khi cắt hệ thống
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Loại hợp đồng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                chính thức
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">WISTRON THƯỞNG</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>Wistron thưởng: 5TR/3 Tháng</strong></p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 30 ngày: 2.000.000VNĐ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 60 ngày : 2.000.000VNĐ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 90 ngày : 1.000.000VNĐ</p>
+                                <p style="margin: 0; color: red;">=&gt; Điều kiện NLĐ nhận thưởng : Tại thời điểm phát thưởng NLĐ vẫn đang làm việc</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">GREENWORLD THƯỞNG</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>LAO ĐỘNG CHÍNH THỨC: 6TR/ 90 NGÀY.</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>1.Thưởng làm đủ 7 ngày công thực tế: 1.000.000VNĐ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>2.Thưởng chuyên cần(5TR/90 ngày)</strong></p>
+                                <p style="margin: 0 0 5px 0;">Trong vòng 90 ngày kể từ ngày ký hợp đồng</p>
+                                <p style="margin: 0 0 5px 0;">Đủ 25 công thưởng 1.500.000 VNĐ( KHÔNG cần tại chức khi phát thưởng)</p>
+                                <p style="margin: 0 0 5px 0;">Đủ 50 công thưởng 1.500.000 VNĐ( KHÔNG cần tại chức khi phát thưởng)</p>
+                                <p style="margin: 0 0 5px 0;">Đủ 75 công thưởng 2.000.000 VNĐ( KHÔNG cần tại chức khi phát thưởng)</p>
+                                <p style="margin: 0;">3.Ngày phát thưởng: Ngày 10 hàng tháng</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Thưởng NV GW</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">5 - 10 LĐ/Tháng: 500.000 VNĐ/LĐ( Hưởng 1 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">11 - 15 LĐ/Tháng : 500.000 VNĐ/LĐ( Hưởng 2 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">Trên 15 LĐ/ Tháng: 500.000 VNĐ/LĐ( Hưởng 3 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện:</p>
+                                <p style="margin: 0;">Lao động tại chức đủ tháng.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Quản lí đơn hàng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Ms.Phương - 0973310197</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+
+        <record id="policy_fii" model="order.policy">
+            <field name="name">FII</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG FII TỪ 6/4 - 11/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN QUANG CHÂU - P.NẾNH - BẮC NINH</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Chế độ NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Lương cơ bản: 5.700.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp nhà ở: 600.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp chuyên cần: 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp xăng xe: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Thâm niên: 200 - 500.000đ</p>
+                                <p style="margin: 0;">Tiền ăn: 1.170.000đ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Công việc</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                Sản xuất ,lắp ráp linh kiện điện tử tai nghe, cáp sạc,bản mạch....
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Độ tuổi</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                đủ 18 - 45
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Hồ Sơ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">1. 01 bản photo xác nhận sim chính chủ (soạn: TTTB Gửi 1414, chụp ảnh màn hình và photo)</p>
+                                <p style="margin: 0 0 5px 0;">2. 01 bản quét căn cước (dùng Zalo quét mã QR trên căn cước, chụp ảnh màn hình và photo)</p>
+                                <p style="margin: 0 0 5px 0;">3. 04 bản photo căn cước (photo rõ nét)</p>
+                                <p style="margin: 0 0 5px 0;">4. 01 tờ kê khai cư trú (được phát khi phỏng vấn)</p>
+                                <p style="margin: 0 0 5px 0;">5. 01 vỏ hồ sơ</p>
+                                <p style="margin: 0 0 5px 0;">6. Căn cước gốc hoặc định danh điện tử mức 2</p>
+                                <p style="margin: 0 0 5px 0;">7. Phiếu trúng tuyển</p>
+                                <p style="margin: 0;">8. Bút viết</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Điều kiện Lao động cũ quay lại</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                1 tháng từ ngày cắt hệ thống
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Loại hợp đồng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                chính thức dài hạn
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">FII thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>FII thưởng: 10tr/3 tháng</strong></p>
+                                <p style="margin: 0 0 5px 0; color: red;">- Ký hợp đồng từ 30/3 - 4/3 thưởng 2.000.000 VNĐ trả thưởng ngày 12/4</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 1 tháng thực tế: phát 2.000.000VNĐ trả thưởng ngày 12/5</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 2 tháng thực tế: phát 3.000.000VNĐ trả thưởng ngày 12/6</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 3 tháng thực tế: phát 3.000.000VNĐ trả thưởng ngày 12/7</p>
+                                <p style="margin: 0 0 5px 0;">=&gt; Điều kiện NLĐ nhận thưởng : Tại thời điểm phát thưởng NLĐ vẫn đang làm việc,</p>
+                                <p style="margin: 0;">nếu NLĐ nghỉ việc trước ngày phát thưởng sẽ không được nhận khoản thưởng khích lệ này</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">GREENWORLD Thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>1. Thưởng làm đủ 7 ngày công: 300.000 VNĐ</strong></p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động làm đủ 15 ngày công thực tế và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gian chi trả: thứ 6 hàng tuần.</p>
+                                <p style="margin: 0 0 5px 0;"><strong>2. Thưởng làm đủ 15 ngày công: 500.000VNĐ</strong></p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động làm đủ 15 ngày công thực tế và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gian chi trả: thứ 6 hàng tuần.</p>
+                                <p style="margin: 0 0 5px 0;"><strong>3.Hỗ trợ tiền xe: 500.000Đ</strong></p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động làm đủ 26 ngày công thực tế và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gian chi trả: Ngày 25 hàng tháng</p>
+                                <p style="margin: 0 0 5px 0;"><strong>4.Hỗ trợ KTX và xe đưa đón hoặc trọ ngoài: 2.4TR/3 Tháng.</strong></p>
+                                <p style="margin: 0 0 5px 0;">4.1 Miễn phí trong 3 tháng( không bao gồm tiền điện,nước,tạm trú,phí sinh hoạt)</p>
+                                <p style="margin: 0 0 5px 0;">4.2 Lao động trọ ngoài hỗ trợ 800.000 VNĐ/ Tháng( hỗ trợ 3 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động tại chức đủ tháng và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gia chi trả : Ngày 25 hàng tháng.</p>
+                                <p style="margin: 0;"><strong>TỔNG THƯỞNG GW: 3.700.000VNĐ/3 THÁNG</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Thưởng NV GW</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Quản lí đơn hàng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Ms. My - 0965262958</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+
+        <record id="policy_adtek" model="order.policy">
+            <field name="name">ADTEK</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG ADTEK TỪ 6/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN Quế Võ 3 - P.Quế Võ - Bắc Ninh</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Chế độ NLĐ</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>Lương cơ bản: 6.000.000đ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Phụ cấp nhà ở: 300.000đ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Phụ cấp chuyên cần: 500.000đ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Phụ cấp xăng xe: 300.000đ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Thâm niên: 1.000.000 - 2.600.000đ( sau 3 tháng được mức thâm niên 1tr)</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Thưởng hiệu suất: 600.000đ</strong></p>
+                                <p style="margin: 0;"><strong>Thưởng KPI: 300 - 600.000đ</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Công việc</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <p style="margin: 0 0 5px 0;"><strong>sản xuất dây cáp kết nối,</strong></p>
+                                <p style="margin: 0;"><strong>làm ngồi phòng thường,tăng ca đều,chuyên ngày, không cửa từ,không phòng sạch</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Độ tuổi</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>đủ 18 - 45( nhận xăm, yêu cầu lao động phân biệt được màu sắc,nhanh nhẹn, có thể tăng ca liên tục và làm chủ nhật)</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Hồ Sơ</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>Sơ yếu lí lịch công chứng: 01 bản</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>CCCD photo công chứng: 01 bản</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Thông tin cư trú: 01 bản</strong></p>
+                                <p style="margin: 0;"><strong>Hồ sơ có thể bổ xung sau 1 tháng.</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Loại hợp đồng</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Chính thức</strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>ADTEK Thưởng</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>Làm đủ 25 công thưởng 1.000000đ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Làm đủ 50 công thưởng 2.000.000đ</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>Làm đủ 75 công thưởng 3.000.000đ</strong></p>
+                                <p style="margin: 0;"><strong>Điều kiện: lao động tại chức khi phát thưởng</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>GREENWORLD thưởng</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>Trong vòng 90 ngày kể từ ngày ký hợp đồng từ 6/4 - 30/4:</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>4. Miễn phí KTX vs Xe đưa đón 3 tháng</strong></p>
+                                <p style="margin: 0 0 5px 0;"><strong>hoặc hỗ trợ trọ ngoài 3tr/3 tháng( tại chức khi phát thưởng)</strong></p>
+                                <p style="margin: 0 0 5px 0; color: red;"><strong>Tổng GW hỗ trợ 3TR/90 ngày.</strong></p>
+                                <p style="margin: 0;"><strong>Thời gian phát thưởng: Ngày 12 hàng tháng.</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Thưởng NV GW</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;"><strong>Quản lí đơn hàng</strong></td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Mr. Bắc - 0849940866</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+
+        <record id="policy_fukang_a" model="order.policy">
+            <field name="name">FUKANG - A</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG FUKANG A TỪ 4/4 - 11/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN QUANG CHÂU - P.NẾNH - BẮC NINH</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Chế độ NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Lương cơ bản: 5.700.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp nhà ở: 600.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp chuyên cần: 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp xăng xe: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Thâm niên: 200 - 500.000đ</p>
+                                <p style="margin: 0;">Tiền ăn: 1.170.000đ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Công việc</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                Sản xuất ,lắp ráp linh kiện điện tử markbook,ipad.....
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Độ tuổi</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                đủ 18 - 45
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Hồ Sơ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">CCCD 5 bản photo</p>
+                                <p style="margin: 0 0 5px 0;">1 ảnh thẻ</p>
+                                <p style="margin: 0;">1 ảnh quét mã cccd ZL</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Điều kiện Lao động cũ quay lại</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                1 tháng từ ngày cắt hệ thống
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Loại hợp đồng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                chính thức
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Thưởng NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>FUKANG A thưởng 6tr/3 tháng.</strong></p>
+                                <p style="margin: 0 0 5px 0;">Làm đủ 26 ngày: 3,000,000( KHÔNG cần tại chức khi phát thưởng)</p>
+                                <p style="margin: 0 0 5px 0;">Làm đủ 52 ngày: 1,000,000( KHÔNG cần tại chức khi phát thưởng)</p>
+                                <p style="margin: 0;">Làm đủ 78 ngày: 2,000,000( KHÔNG cần tại chức khi phát thưởng)</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">GW THƯỞNG</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>1.Hỗ trợ KTX và xe đưa đón hoặc trọ ngoài: 2.4TR/3 Tháng.</strong></p>
+                                <p style="margin: 0 0 5px 0;">2.1 Miễn phí trong 3 tháng( không bao gồm tiền điện,nước,tạm trú,phí sinh hoạt)</p>
+                                <p style="margin: 0 0 5px 0;">2.2 Lao động trọ ngoài hỗ trợ 800.000 VNĐ/ Tháng( hỗ trợ 3 tháng)</p>
+                                <p style="margin: 0 0 5px 0;">Điều kiện: Lao động tại chức đủ tháng và tại chức khi phát thưởng.</p>
+                                <p style="margin: 0 0 5px 0;">Thời gia chi trả : Ngày 25 hàng tháng.</p>
+                                <p style="margin: 0;"><strong>TỔNG THƯỞNG GW: 2.400.000VND/3 THÁNG</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Quản lí đơn hàng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Ms. My - 0965262958</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+
+        <record id="policy_newwing" model="order.policy">
+            <field name="name">NEWWING</field>
+            <field name="content"><![CDATA[
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid black; font-family: Arial, sans-serif;">
+                    <thead>
+                        <tr>
+                            <th colspan="2" style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 10px;">
+                                <h2 style="margin: 0; font-size: 18px; color: #000;">CHÍNH SÁCH TUYỂN DỤNG NEWWING TỪ 6/4 - 30/4</h2>
+                                <h3 style="margin: 5px 0 0 0; font-size: 14px; color: #000;">DC: KCN VÂN TRUNG-P.NẾNH-BẮC NINH</h3>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 25%;">Hạng mục</th>
+                            <th style="background-color: #92D050; border: 1px solid black; text-align: center; padding: 8px; width: 75%;">Nội Dung</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Chế độ NLĐ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Lương cơ bản: 5.700.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp nhà ở: 600.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp chuyên cần: 500.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Phụ cấp xăng xe: 300.000đ</p>
+                                <p style="margin: 0 0 5px 0;">Thâm niên: 200 - 500.000đ</p>
+                                <p style="margin: 0;">Tiền ăn: 1.170.000đ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Công việc</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                Sản xuất, lắp ráp linh kiện điện tử cáp,sạc,tai nghe,dây kết nối.....
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Độ tuổi</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                đủ 18 - 45
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Hồ Sơ</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                CCCD 3 bản photo
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Điều kiện Lao động cũ quay lại</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                1 tháng từ ngày cắt hệ thống
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Loại hợp đồng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                chính thức dài hạn
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">NEWWING Thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;"><strong>Newwing thưởng: 7 TR/3 tháng</strong></p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 1 tháng : 2.000.000VNĐ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 2 tháng : 3.000.000VNĐ</p>
+                                <p style="margin: 0 0 5px 0;">- Làm đủ 3 tháng : 2.000.000VNĐ</p>
+                                <p style="margin: 0 0 5px 0; color: red;"><strong>=&gt; Điều kiện NLĐ nhận thưởng : Tại thời điểm phát thưởng NLĐ vẫn đang làm việc,</strong></p>
+                                <p style="margin: 0; color: red;"><strong>nếu NLĐ nghỉ việc trước ngày phát thưởng sẽ không được nhận khoản thưởng khích lệ này</strong></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">GREENWORLD Thưởng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: top;">
+                                <p style="margin: 0 0 5px 0;">Làm đủ 56h công thưởng 500.000Đ</p>
+                                <p style="margin: 0 0 5px 0;">Chi trả: Thứ 3,5 hàng tuần</p>
+                                <p style="margin: 0 0 5px 0;">Làm đủ 52 công cộng dồn: 2.000.000Đ</p>
+                                <p style="margin: 0 0 5px 0;">Chi trả: ngày 30,31 hàng tháng</p>
+                                <p style="margin: 0 0 5px 0;">Làm đủ 78 công cộng dồn: 1.000.000Đ</p>
+                                <p style="margin: 0 0 5px 0;">Chi trả:ngày 30,31 hàng tháng</p>
+                                <p style="margin: 0 0 5px 0;">Đủ chuyên cần 3 tháng của Newwing thưởng 1.500.000Đ</p>
+                                <p style="margin: 0 0 5px 0;">chi trả: ngày 30,31 hàng tháng</p>
+                                <p style="margin: 0;">Hỗ trợ KTX xe đưa đón 2 tháng, không hỗ trợ trọ ngoài.</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid black; padding: 8px; text-align: center; vertical-align: middle;">Quản lí đơn hàng</td>
+                            <td style="border: 1px solid black; padding: 8px; vertical-align: middle;">
+                                <strong>Ms. My - 0965262958</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            ]]></field>
+        </record>
+    </data>
+</odoo>

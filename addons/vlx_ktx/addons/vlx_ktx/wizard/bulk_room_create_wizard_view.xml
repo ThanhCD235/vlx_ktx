@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ktx_bulk_room_create_wizard_form" model="ir.ui.view">
+        <field name="name">ktx.bulk.room.create.wizard.form</field>
+        <field name="model">ktx.bulk.room.create.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tao phong KTX">
+                <sheet>
+                    <group>
+                        <field name="create_mode" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <group col="2">
+                        <group string="Thong tin KTX">
+                            <field name="ktx_site_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="x_ktx_location" readonly="1"/>
+                            <field name="site_address" readonly="1"/>
+                            <field name="max_capacity"/>
+                            <field name="x_sub_zone_gender" placeholder="De trong neu sua sau"/>
+                            <field name="x_studio_loai_phong" placeholder="De trong neu sua sau"/>
+                        </group>
+                        <group string="Tao 1 phong" invisible="create_mode != 'single'">
+                            <field name="room_name" required="create_mode == 'single'" placeholder="Vi du: P101"/>
+                        </group>
+                        <group string="Tao hang loat" invisible="create_mode != 'bulk'">
+                            <field name="start_name" placeholder="Vi du: P101"/>
+                            <field name="quantity"/>
+                            <field name="rooms_per_floor"/>
+                            <field name="first_room_name" readonly="1"/>
+                            <field name="last_room_name" readonly="1"/>
+                            <field name="preview_text" readonly="1" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="create_mode != 'bulk'">
+                        Vi du: P101, 12 phong, 10 phong moi tang se tao P101 den P110, sau do tiep tuc P201, P202.
+                        Truong Khu va Gioi tinh phong co the de trong de sua sau.
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_create_rooms" string="Tao phong" type="object" class="btn-primary"/>
+                    <button string="Huy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ktx_bulk_room_create_wizard" model="ir.actions.act_window">
+        <field name="name">Tao phong KTX</field>
+        <field name="res_model">ktx.bulk.room.create.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ktx_bulk_room_create_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View Tree: Thêm nút xác nhận nhanh -->
+    <record id="view_vlx_equipment_receipt_tree" model="ir.ui.view">
+        <field name="name">vlx.equipment.receipt.tree</field>
+        <field name="model">vlx.equipment.receipt</field>
+        <field name="arch" type="xml">
+            <list string="Biên nhận Cấp đồ" create="false">
+                <field name="applicant_id"/>
+                <field name="schedule_id"/>
+                <field name="create_date" string="Ngày tạo" widget="date"/>
+                <field name="state" widget="badge" decoration-success="state=='confirmed'" decoration-info="state=='draft'"/>
+                <button name="action_open_confirm_popup" string="Ký &amp; Minh chứng" type="object" icon="fa-pencil-square-o" class="btn-primary" invisible="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View Form Popup: Chỉ hiện Nội quy, Ảnh và Chữ ký -->
+    <record id="view_vlx_equipment_receipt_form_popup" model="ir.ui.view">
+        <field name="name">vlx.equipment.receipt.form.popup</field>
+        <field name="model">vlx.equipment.receipt</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Xác nhận &amp; Minh chứng">
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state == 'confirmed'">
+                        <i class="fa fa-info-circle"/> Vui lòng cho nhân viên đọc nội quy, chụp ảnh minh chứng và ký xác nhận.
+                    </div>
+                    <group>
+                        <field name="rules_text" readonly="1"/>
+                        <field name="rules_agreed" required="1" readonly="state == 'confirmed'"/>
+                    </group>
+                    <group string="Danh sách vật dụng nhận">
+                        <field name="line_ids" readonly="1" nolabel="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="quantity"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Ảnh minh chứng">
+                        <group>
+                            <field name="evidence_image" widget="image" required="1" readonly="state == 'confirmed'"/>
+                        </group>
+                        <group string="Chữ ký nhân viên">
+                            <field name="digital_signature" widget="signature" required="1" readonly="state == 'confirmed'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Xác nhận hoàn tất" type="object" class="btn-primary" invisible="state == 'confirmed'"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- View Form đầy đủ -->
+    <record id="view_vlx_equipment_receipt_form" model="ir.ui.view">
+        <field name="name">vlx.equipment.receipt.form</field>
+        <field name="model">vlx.equipment.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Biên nhận Cấp đồ">
+                <header>
+                    <button name="action_confirm" string="Xác nhận &amp; Ký" type="object" class="oe_highlight" invisible="state == 'confirmed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="applicant_id" readonly="state == 'confirmed'"/>
+                            <field name="schedule_id" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Vật dụng nhận">
+                            <field name="line_ids" readonly="state == 'confirmed'">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Nội quy &amp; Minh chứng">
+                            <group>
+                                <field name="rules_text" readonly="1"/>
+                                <field name="rules_agreed" readonly="state == 'confirmed'" required="state == 'draft'"/>
+                            </group>
+                            <group string="Ảnh minh chứng">
+                                <field name="evidence_image" widget="image" readonly="state == 'confirmed'" filename="minh_chung.jpg" required="state == 'draft'"/>
+                            </group>
+                            <group string="Chữ ký nhân viên">
+                                <field name="digital_signature" widget="signature" readonly="state == 'confirmed'" required="state == 'draft'"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_vlx_equipment_receipt_search" model="ir.ui.view">
+        <field name="name">vlx.equipment.receipt.search</field>
+        <field name="model">vlx.equipment.receipt</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Biên nhận">
+                <field name="applicant_id"/>
+                <field name="schedule_id"/>
+                <filter string="Đã xác nhận" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Chưa xác nhận" name="draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter string="Ngày cấp đồ" name="schedule_date_filter" date="schedule_date"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Ngày cấp đồ" name="group_by_schedule_date" context="{'group_by': 'schedule_date'}"/>
+                    <filter string="Lịch cấp đồ (Tên)" name="group_by_schedule" context="{'group_by': 'schedule_id'}"/>
+                    <filter string="Ngày tạo biên nhận" name="group_by_date" context="{'group_by': 'create_date'}"/>
+                    <filter string="Trạng thái" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_vlx_equipment_receipt" model="ir.actions.act_window">
+        <field name="name">Xác nhận &amp; Minh chứng</field>
+        <field name="res_model">vlx.equipment.receipt</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_by_date': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Khôi phục action gốc để fix lỗi menu trỏ id=272 không tồn tại -->
+    <record id="view_hr_applicant_form_inherit_interview_date" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.interview.date</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_interview_date" readonly="1" force_save="1" widget="datetime" options="{'format': 'DD/MM/YYYY HH:mm:ss'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shared View for Interviewed Statuses -->
+    <record id="view_hr_applicant_interview_tree" model="ir.ui.view">
+        <field name="name">hr.applicant.interview.tree</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách ứng viên phỏng vấn" create="0" edit="1" js_class="vlx_applicant_list_custom">
+                <field name="x_working_company_id" string="Tên cty"/>
+                <field name="partner_name" string="Họ tên"/>
+                <field name="x_stay_ktx" string="Có ở KTX"/>
+                <field name="x_room_status_display" string="Phòng" widget="badge" 
+                       decoration-success="x_room_status_display == 'Đã có'" 
+                       decoration-warning="x_room_status_display == 'Chưa'"
+                       decoration-danger="x_room_status_display == 'Không'"/>
+                <field name="x_interview_status" string="Trạng thái" widget="badge" 
+                       decoration-success="x_interview_status == 'passed'" 
+                       decoration-danger="x_interview_status == 'failed'" 
+                       decoration-info="x_interview_status == 'waiting'"/>
+                <field name="x_gender" string="Giới Tính"/>
+                <field name="x_identification_id" string="Số CCCD"/>
+                <field name="partner_phone" string="Phone"/>
+                <field name="x_birthday" string="Ngày sinh"/>
+                <field name="x_physical_result" string="Kết quả sàng lọc"/>
+                <field name="x_skill_grade" string="Phân loại kỹ năng"/>
+                <field name="x_interview_commitment" string="Mức độ cam kết"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_interview_search" model="ir.ui.view">
+        <field name="name">hr.applicant.interview.search</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm ứng viên phỏng vấn">
+                <field name="partner_name"/>
+                <field name="x_working_company_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Tên cty" name="group_x_working_company_id" context="{'group_by': 'x_working_company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ktx_interviewed_applicant" model="ir.actions.act_window">
+        <field name="name">Danh sách ứng viên đã phỏng vấn</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True)]</field>
+        <field name="context">{'create': False, 'search_default_group_x_working_company_id': 1, 'is_ktx_operation_menu': True}</field>
+        <field name="search_view_id" ref="view_hr_applicant_interview_search"/>
+        <field name="view_id" ref="view_hr_applicant_interview_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có ứng viên nào đã phỏng vấn.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action 1: Danh sách đậu -->
+    <record id="action_ktx_interviewed_passed" model="ir.actions.act_window">
+        <field name="name">Danh sách đậu</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True), ('x_is_passed', '=', True)]</field>
+        <field name="context">{'create': False, 'search_default_group_x_working_company_id': 1, 'is_ktx_operation_menu': True}</field>
+        <field name="search_view_id" ref="view_hr_applicant_interview_search"/>
+        <field name="view_id" ref="view_hr_applicant_interview_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có ứng viên nào đã phỏng vấn Đậu.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action 2: Danh sách không đậu -->
+    <record id="action_ktx_interviewed_failed" model="ir.actions.act_window">
+        <field name="name">Danh sách không đậu</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True), ('x_is_failed', '=', True)]</field>
+        <field name="context">{'create': False, 'search_default_group_x_working_company_id': 1, 'is_ktx_operation_menu': True}</field>
+        <field name="search_view_id" ref="view_hr_applicant_interview_search"/>
+        <field name="view_id" ref="view_hr_applicant_interview_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có ứng viên nào phỏng vấn Không Đậu.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action 3: Danh sách chờ kết quả -->
+    <record id="action_ktx_interviewed_waiting" model="ir.actions.act_window">
+        <field name="name">Danh sách chờ kết quả</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True), ('x_is_passed', '=', False), ('x_is_failed', '=', False)]</field>
+        <field name="context">{'create': False, 'search_default_group_x_working_company_id': 1, 'is_ktx_operation_menu': True}</field>
+        <field name="search_view_id" ref="view_hr_applicant_interview_search"/>
+        <field name="view_id" ref="view_hr_applicant_interview_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tuyệt vời, không có ứng viên nào đang phải chờ kết quả phỏng vấn.
+            </p>
+        </field>
+    </record>
+
+    <record id="view_hr_applicant_not_interviewed_tree" model="ir.ui.view">
+        <field name="name">hr.applicant.not.interviewed.tree</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class">vlx_applicant_list_custom</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ktx_not_interviewed_applicant" model="ir.actions.act_window">
+        <field name="name">Danh sách các ứng viên chưa phỏng vấn</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', False)]</field>
+        <field name="context">{'create': False, 'is_ktx_operation_menu': True}</field>
+        <field name="view_id" ref="view_hr_applicant_not_interviewed_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tuyệt vời! Tất cả ứng viên đều đã được phỏng vấn.
+            </p>
+        </field>
+    </record>
+</odoo>

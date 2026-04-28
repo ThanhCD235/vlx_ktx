@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ktx_history_operation_manager,ktx.history.operation.manager,vlx_ktx.model_ktx_history,vlx_ktx.group_vlx_hr_ktx_manager,1,1,1,1
+access_ktx_history_operation_sale,ktx.history.operation.sale,vlx_ktx.model_ktx_history,vlx_ktx.group_vlx_sale_staff,1,0,0,0
+access_ktx_operation_confirm,access_ktx_operation_confirm,model_ktx_operation_confirm,base.group_user,1,1,1,1
+access_assign_room_history_wizard,assign.room.history.wizard,model_assign_room_history_wizard,base.group_user,1,1,1,1

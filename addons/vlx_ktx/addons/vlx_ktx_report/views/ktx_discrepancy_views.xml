@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View List: Đối soát chéo KTX -->
+    <record id="view_hr_applicant_discrepancy_list" model="ir.ui.view">
+        <field name="name">hr.applicant.discrepancy.list</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list string="Đối soát chéo KTX" decoration-danger="x_ktx_is_discrepancy == True" create="false">
+                <field name="partner_name" string="Ứng viên"/>
+                <field name="x_working_company_id" string="Công ty làm việc"/>
+                <field name="x_stay_ktx" string="Trạng thái Ở KTX"/>
+                <field name="categ_ids" widget="many2many_tags" string="Phòng KTX (Tags)"/>
+                <field name="x_ktx_is_discrepancy" invisible="1"/>
+            </list>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_policy_form" model="ir.ui.view">
+            <field name="name">order.policy.form</field>
+            <field name="model">order.policy</field>
+            <field name="arch" type="xml">
+                <form string="Chính sách đơn hàng">
+                    <sheet>
+                        <field name="content" widget="html" nolabel="1"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

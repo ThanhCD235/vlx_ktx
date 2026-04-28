@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ktx_location_noi_hoang" model="ktx.location">
+        <field name="name">Nội Hoàng Bắc Ninh</field>
+        <field name="code">noi_hoang</field>
+    </record>
+    <record id="ktx_location_yen_lu" model="ktx.location">
+        <field name="name">Yên Lư Bắc Ninh</field>
+        <field name="code">yen_lu</field>
+    </record>
+    <record id="ktx_location_que_vo_3" model="ktx.location">
+        <field name="name">Quế Võ 3 Bắc Ninh</field>
+        <field name="code">que_vo_3</field>
+    </record>
+</odoo>

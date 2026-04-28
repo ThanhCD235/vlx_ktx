@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ktx_operation_confirm_form" model="ir.ui.view">
+        <field name="name">ktx.operation.confirm.form</field>
+        <field name="model">ktx.operation.confirm</field>
+        <field name="arch" type="xml">
+            <form string="Xác nhận thao tác">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        <field name="message" nolabel="1"/>
+                    </div>
+                    <group invisible="1">
+                        <field name="operation_type"/>
+                        <field name="history_ids"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Xác nhận" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assign_room_operation" model="ir.actions.server">
+        <field name="name">Xếp phòng KTX</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Chọn phòng KTX',
+    'type': 'ir.actions.act_window',
+    'res_model': 'assign.room.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {'active_ids': records.ids}
+}
+        </field>
+    </record>
+
+    <record id="action_propose_room_operation" model="ir.actions.server">
+        <field name="name">Đề xuất KTX</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Đề xuất KTX',
+    'type': 'ir.actions.act_window',
+    'res_model': 'assign.room.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {
+        'active_ids': records.ids,
+        'default_is_proposal': True
+    }
+}
+        </field>
+    </record>
+
+    <record id="action_quit_job_operation" model="ir.actions.server">
+        <field name="name">Cho nghỉ làm</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" eval="False"/>
+        <!-- binding_model_id = False để KHÔNG hiện trong Actions menu -->
+        <field name="state">code</field>
+        <field name="code">
+for rec in records:
+    rec.write({
+        'active': False,
+        'x_quit_working_date': datetime.date.today(),
+        'x_retired_stay_ktx': rec.x_stay_ktx or 'no'
+    })
+        </field>
+    </record>
+</odoo>

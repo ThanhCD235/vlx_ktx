@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tool wizard action -->
+    <record id="action_equipment_setup_wizard" model="ir.actions.act_window">
+        <field name="name">Chỉnh sửa chi tiết Vật tư cấp phát</field>
+        <field name="res_model">equipment.setup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Wizard Form View -->
+    <record id="view_equipment_setup_wizard_form" model="ir.ui.view">
+        <field name="name">equipment.setup.wizard.form</field>
+        <field name="model">equipment.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="applicant_id" readonly="1"/>
+                        <field name="basic_package"/>
+                        <field name="other_items"/>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết vật tư &amp; Số lượng">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_save" type="object" string="Lưu cấu hình" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View cho Danh sách ứng viên (Cấp đồ) -->
+    <record id="view_hr_applicant_equipment_tree" model="ir.ui.view">
+        <field name="name">hr.applicant.equipment.tree</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách ứng viên" create="false" edit="true" editable="bottom">
+                <field name="x_stay_ktx" column_invisible="1"/>
+                <field name="x_is_passed" column_invisible="1"/>
+                <field name="partner_name" string="Tên nhân viên" readonly="1"/>
+                <field name="x_equipment_status" readonly="1" decoration-success="x_equipment_status=='provisioned'" decoration-warning="x_equipment_status=='unprovisioned'" widget="badge"/>
+                <field name="x_equipment_date" string="Lịch cấp đồ" readonly="x_equipment_status == 'provisioned' or x_stay_ktx != 'yes' or x_is_passed == False"/>
+                <field name="x_equipment_basic" readonly="x_equipment_status == 'provisioned' or x_stay_ktx != 'yes' or x_is_passed == False"/>
+                <field name="x_equipment_other" readonly="x_equipment_status == 'provisioned' or x_stay_ktx != 'yes' or x_is_passed == False"/>
+                <field name="job_id" string="Job Position" readonly="1"/>
+                <field name="stage_id" string="Stage" readonly="1"/>
+                <button name="%(action_equipment_setup_wizard)d" type="action" icon="fa-sliders" title="Chỉnh sửa Chi tiết" invisible="x_equipment_status == 'provisioned' or x_stay_ktx != 'yes' or x_is_passed == False"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kế thừa Applicant Form ẩn -->
+    <record id="view_hr_applicant_form_equipment" model="ir.ui.view">
+        <field name="name">hr.applicant.form.equipment</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Cấp phát vật tư" groups="vlx_ktx_equipment.group_equipment_manager">
+                    <group>
+                        <field name="x_equipment_status" readonly="1"/>
+                        <field name="x_equipment_date" readonly="x_stay_ktx != 'yes' or x_is_passed == False"/>
+                        <field name="x_equipment_basic" readonly="x_stay_ktx != 'yes' or x_is_passed == False"/>
+                        <field name="x_equipment_other" readonly="x_stay_ktx != 'yes' or x_is_passed == False"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <!-- Search View cho Ứng viên (Cấp đồ) -->
+    <record id="view_hr_applicant_equipment_search" model="ir.ui.view">
+        <field name="name">hr.applicant.equipment.search</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm ứng viên cấp đồ">
+                <field name="partner_name"/>
+                <field name="x_equipment_schedule_id"/>
+                <field name="x_equipment_date" string="Ngày cấp đồ cụ thể"/>
+                <filter string="Chưa cấp đồ" name="unprovisioned" domain="[('x_equipment_status', '=', 'unprovisioned')]"/>
+                <filter string="Đã cấp đồ" name="provisioned" domain="[('x_equipment_status', '=', 'provisioned')]"/>
+                <separator/>
+                <filter string="Lọc theo ngày cấp" name="date_filter" date="x_equipment_date"/>
+                <separator/>
+                <filter string="Chưa xếp lịch" name="no_schedule" domain="[('x_equipment_schedule_id', '=', False)]"/>
+                <filter string="Đã xếp lịch" name="has_schedule" domain="[('x_equipment_schedule_id', '!=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_schedule" string="Theo Lịch cấp đồ" context="{'group_by': 'x_equipment_schedule_id'}"/>
+                    <filter name="group_date" string="Theo Ngày cấp đồ" context="{'group_by': 'x_equipment_date'}"/>
+                    <filter name="group_status" string="Theo Trạng thái" context="{'group_by': 'x_equipment_status'}"/>
+                    <separator/>
+                    <filter name="group_job" string="Theo Vị trí công việc" context="{'group_by': 'job_id'}"/>
+                    <filter name="group_stage" string="Theo Giai đoạn tuyển dụng" context="{'group_by': 'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

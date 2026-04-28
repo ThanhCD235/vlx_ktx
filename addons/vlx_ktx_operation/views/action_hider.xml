@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Override server actions from other modules to hide them from the Action menu -->
+    
+    <record id="vlx_ktx.action_assign_room_server" model="ir.actions.server">
+        <field name="name">HIDDEN - Xếp phòng KTX</field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_no_one')])]"/>
+    </record>
+
+    <record id="vlx_ktx.action_applicant_leave_ktx" model="ir.actions.server">
+        <field name="name">HIDDEN - Rời KTX</field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_no_one')])]"/>
+    </record>
+
+    <record id="vlx_ktx_equipment.action_vlx_equipment_mass_schedule_server" model="ir.actions.server">
+        <field name="name">HIDDEN - Xếp lịch cấp đồ</field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_no_one')])]"/>
+    </record>
+</odoo>

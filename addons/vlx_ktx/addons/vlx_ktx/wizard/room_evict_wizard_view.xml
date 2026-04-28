@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ktx_room_evict_wizard_form" model="ir.ui.view">
+        <field name="name">ktx.room.evict.wizard.form</field>
+        <field name="model">ktx.room.evict.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xác nhận rời phòng">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        Bạn đang thực hiện thay đổi cư trú cho <strong><field name="applicant_id" readonly="1" options="{'no_open': True}"/></strong>.
+                        Vui lòng chọn hình thức rời phòng bên dưới.
+                    </div>
+                    <group>
+                        <field name="room_id" readonly="1" options="{'no_open': True}"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_evict_only" 
+                            string="Chỉ rời phòng" 
+                            type="object" 
+                            class="btn-primary" 
+                            data-hotkey="q"/>
+                    <button name="action_evict_and_quit" 
+                            string="Rời phòng &amp; Nghỉ việc" 
+                            type="object" 
+                            class="btn-danger" 
+                            data-hotkey="w"
+                            confirm="CHÚ Ý: Hành động này sẽ VÔ HIỆU HÓA hồ sơ ứng viên. Bạn có chắc chắn muốn tiếp tục?"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_vlx_equipment" model="ir.module.category">
+            <field name="name">Cấp đồ KTX</field>
+            <field name="description">Quản lý cấp đồ cho KTX.</field>
+            <field name="sequence">21</field>
+        </record>
+
+        <record id="group_equipment_manager" model="res.groups">
+            <field name="name">Quản lý Kho/Vật tư</field>
+            <field name="category_id" ref="module_category_vlx_equipment"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <!-- Cho phép Quản lý KTX kế thừa toàn quyền Quản lý Vật tư -->
+        <record id="vlx_ktx.group_vlx_hr_ktx_manager" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_equipment_manager'))]"/>
+        </record>
+        
+        <record id="rule_receipt_confirmed_readonly" model="ir.rule">
+            <field name="name">Biên nhận đã cấp thì không thể xóa</field>
+            <field name="model_id" ref="model_vlx_equipment_receipt"/>
+            <field name="domain_force">[('state', '!=', 'confirmed')]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

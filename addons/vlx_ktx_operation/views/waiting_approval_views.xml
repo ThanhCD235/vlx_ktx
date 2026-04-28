@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View for KTX History -->
+    <record id="view_ktx_history_operation_search" model="ir.ui.view">
+        <field name="name">ktx.history.operation.search</field>
+        <field name="model">ktx.history</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm KTX">
+                <field name="applicant_id" string="Ứng viên hoặc CCCD" filter_domain="['|', ('applicant_id.partner_name', 'ilike', self), ('applicant_id.x_identification_id', 'ilike', self)]"/>
+                <field name="site_id" string="Tòa"/>
+                <field name="room_id" string="Phòng"/>
+                <group expand="0" string="Group By">
+                    <filter string="Tòa" name="group_site_id" context="{'group_by': 'site_id'}"/>
+                    <filter string="Phòng" name="group_room_id" context="{'group_by': 'room_id'}"/>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+                <searchpanel>
+                    <field name="x_site_location_id" string="Khu vực KTX" select="one" enable_counters="1" icon="fa-map-marker"/>
+                    <field name="site_id" string="Tòa" select="one" enable_counters="1" icon="fa-building-o" groupby="x_site_location_id"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <!-- Tree View with individual action buttons -->
+    <record id="view_ktx_history_waiting_tree" model="ir.ui.view">
+        <field name="name">ktx.history.waiting.tree</field>
+        <field name="model">ktx.history</field>
+        <field name="arch" type="xml">
+            <list string="Ứng viên chờ duyệt" create="0" delete="0" editable="bottom" js_class="vlx_applicant_list_custom">
+                <field name="applicant_id" string="Tên ứng viên"/>
+                <field name="x_identification_id" string="Số CCCD"/>
+                <field name="x_gender" string="Giới tính"/>
+                <field name="x_birthday" string="Ngày sinh"/>
+                <field name="x_working_company_id" string="Tên công ty làm việc"/>
+                <field name="x_ktx_location" string="Khu vực KTX"/>
+                <field name="site_id" string="Tòa"/>
+                <field name="room_id" string="Phòng"/>
+                <field name="create_date" string="Thời gian đề xuất"/>
+                <field name="notes" string="Ghi chú (Nội dung)"/>
+                <field name="create_uid" string="Người đề xuất" widget="many2one_avatar_user"/>
+                
+                <!-- Individual Action Buttons -->
+                <button name="action_approve" type="object" string="Duyệt" 
+                        class="btn-primary" icon="fa-check"/>
+                <button name="action_refuse" type="object" string="Từ chối" 
+                        class="btn-danger" icon="fa-times"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Tree View for Waiting Room Assignment -->
+    <record id="view_ktx_history_waiting_room_tree" model="ir.ui.view">
+        <field name="name">ktx.history.waiting.room.tree</field>
+        <field name="model">ktx.history</field>
+        <field name="arch" type="xml">
+            <list string="Ứng viên chờ xếp phòng" create="0" delete="0" editable="bottom" js_class="vlx_applicant_list_custom">
+                <field name="applicant_id" string="Tên ứng viên" readonly="1"/>
+                <field name="x_identification_id" string="Số CCCD" readonly="1"/>
+                <field name="x_gender" string="Giới tính" readonly="1"/>
+                <field name="x_working_company_id" string="Tên công ty làm việc" readonly="1"/>
+                <field name="x_ktx_location" string="Khu vực KTX" readonly="1"/>
+                <field name="site_id" string="Tòa" readonly="1"/>
+                <field name="room_id" string="Phòng" domain="[('x_ktx_site_id', '=', site_id), ('vacancy', '>', 0)]" options="{'no_create': True}"/>
+                <field name="create_date" string="Thời gian đề xuất" readonly="1"/>
+                <field name="notes" string="Ghi chú (Nội dung)"/>
+                <field name="create_uid" string="Người đề xuất" widget="many2one_avatar_user" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Main action for the waiting list -->
+    <record id="action_ktx_waiting_approval" model="ir.actions.act_window">
+        <field name="name">Danh sách ứng viên chờ duyệt</field>
+        <field name="res_model">ktx.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'draft')]</field>
+        <field name="context">{'create': False, 'is_ktx_operation_menu': True, 'is_waiting_approval_menu': True}</field>
+        <field name="search_view_id" ref="view_ktx_history_operation_search"/>
+        <field name="view_id" ref="view_ktx_history_waiting_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có ứng viên nào đang chờ duyệt.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action for the waiting room assignment list -->
+    <record id="action_ktx_waiting_room" model="ir.actions.act_window">
+        <field name="name">Danh sách ứng viên chờ xếp phòng</field>
+        <field name="res_model">ktx.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'waiting_room')]</field>
+        <field name="context">{'create': False, 'search_default_group_site_id': 1, 'is_waiting_room_menu': True, 'is_ktx_operation_menu': True}</field>
+        <field name="search_view_id" ref="view_ktx_history_operation_search"/>
+        <field name="view_id" ref="view_ktx_history_waiting_room_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tuyệt vời! Không có ứng viên nào đang chờ xếp phòng.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Server Actions calling the confirmation wizard methods -->
+    <record id="action_server_ktx_history_mass_approve" model="ir.actions.server">
+        <field name="name">Duyệt hàng loạt</field>
+        <field name="model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_mass_approve_confirm()
+        </field>
+    </record>
+
+    <record id="action_server_ktx_history_mass_refuse" model="ir.actions.server">
+        <field name="name">Từ chối hàng loạt</field>
+        <field name="model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_mass_refuse_confirm()
+        </field>
+    </record>
+    <record id="view_assign_room_history_wizard_form" model="ir.ui.view">
+        <field name="name">assign.room.history.wizard.form</field>
+        <field name="model">assign.room.history.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xếp Phòng KTX">
+                <sheet>
+                    <group>
+                        <field name="site_id" readonly="1" string="Tòa KTX"/>
+                        <field name="allowed_room_ids" invisible="1"/>
+                        <field name="room_id" domain="[('id', 'in', allowed_room_ids)]" options="{'no_create': True}" placeholder="Chọn phòng..."/>
+                    </group>
+                    <field name="history_ids" readonly="1">
+                        <list>
+                            <field name="applicant_id" string="Ứng viên"/>
+                            <field name="x_gender" string="Giới tính"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_assign" string="Xác nhận" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_server_assign_room_history" model="ir.actions.server">
+        <field name="name">Xếp Phòng</field>
+        <field name="model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_assign_room_history_confirm()
+        </field>
+    </record>
+
+    <record id="action_server_leave_zone_history" model="ir.actions.server">
+        <field name="name">Cho Rời Khu</field>
+        <field name="model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_model_id" ref="vlx_ktx.model_ktx_history"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_leave_zone_history_confirm()
+        </field>
+    </record>
+</odoo>

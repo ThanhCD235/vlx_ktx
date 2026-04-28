@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_applicant_retired_tree" model="ir.ui.view">
+        <field name="name">hr.applicant.retired.tree</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list string="Danh sách ứng viên đã nghỉ việc" create="0" delete="1" edit="1" editable="bottom" js_class="vlx_retired_list">
+                <field name="partner_name" string="Họ tên" readonly="1"/>
+                <field name="x_gender" string="Giới tính" readonly="1"/>
+                <field name="x_identification_id" string="Số CCCD" readonly="1"/>
+                <field name="partner_phone" string="Phone" readonly="1"/>
+                <field name="x_birthday" string="Ngày sinh" readonly="1"/>
+                <field name="x_working_company_id" string="Cty đã làm việc" readonly="1"/>
+                <field name="x_retired_stay_ktx" string="Ở KTX" widget="badge" 
+                       decoration-success="x_retired_stay_ktx == 'yes'" 
+                       decoration-info="x_retired_stay_ktx == 'no'" readonly="1"/>
+                <field name="x_interview_date" string="Ngày phỏng vấn" readonly="1"/>
+                <field name="x_start_working_date" string="Ngày vào làm" readonly="1"/>
+                <field name="x_quit_working_date" string="Ngày nghỉ làm" readonly="1"/>
+                <field name="x_retired_is_returned" string="Vật tư (Đã trả)" 
+                       invisible="x_retired_stay_ktx != 'yes'"/>
+                <field name="x_retired_note" string="Ghi chú"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ktx_retired_applicant" model="ir.actions.act_window">
+        <field name="name">Danh sách ứng viên đã nghỉ việc</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_hr_applicant_retired_tree"/>
+        <field name="domain">[('active', '=', False)]</field>
+        <field name="context">{'active_test': False, 'search_default_archived': 1, 'create': False, 'vlx_is_retired_view': True, 'is_ktx_operation_menu': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không tìm thấy danh sách ứng viên đã nghỉ việc.
+            </p>
+        </field>
+    </record>
+</odoo>

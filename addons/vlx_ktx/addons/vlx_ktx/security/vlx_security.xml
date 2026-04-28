@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_vlx_sale" model="ir.module.category">
+        <field name="name">VLX - Phòng Kinh Doanh</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="module_category_vlx_hr" model="ir.module.category">
+        <field name="name">VLX - Phòng Hành chính Nhân sự</field>
+        <field name="sequence">11</field>
+    </record>
+
+    <record id="module_category_vlx_marketing" model="ir.module.category">
+        <field name="name">VLX - Phòng Marketing</field>
+        <field name="sequence">12</field>
+    </record>
+
+    <record id="module_category_vlx_accounting" model="ir.module.category">
+        <field name="name">VLX - Phòng Kế toán</field>
+        <field name="sequence">13</field>
+    </record>
+
+    <record id="group_vlx_sale_staff" model="res.groups">
+        <field name="name">Nhân viên Sale</field>
+        <field name="category_id" ref="module_category_vlx_sale"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+    </record>
+    <record id="group_vlx_sale_tele" model="res.groups">
+        <field name="name">Telesale</field>
+        <field name="category_id" ref="module_category_vlx_sale"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_vlx_hr_ktx_manager" model="res.groups">
+        <field name="name">Quản lý KTX</field>
+        <field name="category_id" ref="module_category_vlx_hr"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    
+    <record id="group_vlx_hr_recruitment" model="res.groups">
+        <field name="name">Tuyển dụng nội bộ</field>
+        <field name="category_id" ref="module_category_vlx_hr"/>
+    </record>
+
+    <record id="group_vlx_mkt_content" model="res.groups">
+        <field name="name">Content Creator</field>
+        <field name="category_id" ref="module_category_vlx_marketing"/>
+    </record>
+    <record id="group_vlx_mkt_vj" model="res.groups">
+        <field name="name">VJ / Quay dựng</field>
+        <field name="category_id" ref="module_category_vlx_marketing"/>
+    </record>
+
+    <record id="group_vlx_accounting" model="res.groups">
+        <field name="name">Kế toán</field>
+        <field name="category_id" ref="module_category_vlx_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <data noupdate="0">
+        <!-- 1. Block Sale from Tag modifications -->
+        <record id="rule_hr_applicant_category_sale_lock_db" model="ir.rule">
+            <field name="name">Sale Lock Tags UI</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant_category"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_sale_staff'))]"/>
+            <field name="domain_force">[('id', '=', False)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- 2. Allow Manager to bypass Sale block if multiple roles -->
+        <record id="rule_hr_applicant_category_manager_allow_db" model="ir.rule">
+            <field name="name">Manager Allow Tags UI</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant_category"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_hr_ktx_manager'))]"/>
+            <field name="domain_force">[('id', '!=', False)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        <!-- 3. Hide Order Policy from Manager -->
+        <record id="rule_order_policy_manager_hide" model="ir.rule">
+            <field name="name">Manager Hide Order Policy</field>
+            <field name="model_id" search="[('model', '=', 'order.policy')]"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_hr_ktx_manager'))]"/>
+            <field name="domain_force">[('id', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- 4. Restrict Sale Staff to Read-Only for Order Policy -->
+        <record id="rule_order_policy_sale_staff_readonly" model="ir.rule">
+            <field name="name">Sale Staff Read Only Order Policy</field>
+            <field name="model_id" search="[('model', '=', 'order.policy')]"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_sale_staff'))]"/>
+            <field name="domain_force">[('id', '=', False)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- 5. Block Accounting from Tags, Bus Routes, and Applicant modifications -->
+
+        <record id="rule_accounting_block_applicant_writes" model="ir.rule">
+            <field name="name">Accounting Block Applicant Writes</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_accounting'))]"/>
+            <field name="domain_force">[('id', '=', False)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_accounting_block_tags" model="ir.rule">
+            <field name="name">Accounting Block Tags</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant_category"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_accounting'))]"/>
+            <field name="domain_force">[('id', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_accounting_block_bus" model="ir.rule">
+            <field name="name">Accounting Block Bus Routes</field>
+            <field name="model_id" ref="vlx_ktx.model_ktx_bus_route"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_accounting'))]"/>
+            <field name="domain_force">[('id', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

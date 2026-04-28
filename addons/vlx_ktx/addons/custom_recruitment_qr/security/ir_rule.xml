@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- GHI ĐÈ RULE MẶC ĐỊNH CỦA ODOO (Rule này mặc định bị khóa noupdate=True nên phải mở khóa trước khi ghi đè) -->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'hr_recruitment'), ('name', '=', 'hr_applicant_user_rule')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <!-- Nhân viên Tuyển dụng (bao gồm Sale) chỉ thấy ứng viên của chính mình hoặc chưa có người phụ trách -->
+    <record id="hr_recruitment.hr_applicant_user_rule" model="ir.rule">
+        <field name="name">User: Own Applicants Only</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <!-- Áp dụng cho nhóm User Tuyển dụng (mà Sale kế thừa) -->
+        <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Quản lý Tuyển dụng (Manager) - CŨNG CHỈ THẤY CỦA MÌNH (Trừ khi là Admin hệ thống) -->
+    <record id="rule_hr_applicant_manager_all" model="ir.rule">
+        <field name="name">Manager: Own Applicants Only</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_manager'))]"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Admin (System) thấy tất cả -->
+    <record id="rule_hr_applicant_admin_all" model="ir.rule">
+        <field name="name">Admin: All Applicants</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

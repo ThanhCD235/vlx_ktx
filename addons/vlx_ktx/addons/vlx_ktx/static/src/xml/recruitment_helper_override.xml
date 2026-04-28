@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="vlx_ktx.RecruitmentActionHelperOverride"
+       t-inherit="hr_recruitment.RecruitmentActionHelper"
+       t-inherit-mode="extension">
+        <xpath expr="//p[contains(@class, 'o_view_nocontent_smiling_face')]" position="replace">
+            <p>
+                Ready to recruit more efficiently?
+            </p>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Cấu hình Tree View (Danh sách Tags) -->
+
+    <!-- View bổ sung các trường thông tin cột (cho mọi người) -->
+    <record id="view_hr_applicant_category_tree_inherit_ktx_fields" model="ir.ui.view">
+        <field name="name">hr.applicant.category.tree.inherit.ktx.fields</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_category_view_tree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_can_edit_tag" column_invisible="True"/>
+                <field name="x_sub_zone_gender" optional="show" 
+                       readonly="x_can_edit_tag == False"/>
+            </xpath>
+
+            <xpath expr="//field[@name='color']" position="attributes">
+                <attribute name="readonly">x_can_edit_tag == False or x_sub_zone_gender in ['male', 'female']</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- 2. Cấu hình Form View (Chi tiết Tag) -->
+
+    <!-- View bổ sung trường thông tin trong form -->
+    <record id="view_hr_applicant_category_form_ktx_fields" model="ir.ui.view">
+        <field name="name">hr.applicant.category.form.ktx.fields</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_category_view_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_can_edit_tag" invisible="True"/>
+                
+                <group string="Cấu hình Khu / Giới tính" groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system,base.group_erp_manager">
+                    <group>
+                        <field name="x_sub_zone_gender" required="1"/>
+                        <field name="x_studio_loai_phong" string="Giới tính Phòng" 
+                               readonly="x_sub_zone_gender in ['male', 'female']"
+                               force_save="1"/>
+                        <field name="x_address"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

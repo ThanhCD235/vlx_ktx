@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Hạn chế trên Form ứng viên (hr.applicant) - Trường Có ở KTX
+         Chỉ áp dụng cho Nhân viên Sale -->
+    
+    <record id="view_hr_applicant_form_sale_ktx" model="ir.ui.view">
+        <field name="name">hr.applicant.form.sale.ktx</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Khóa trường x_stay_ktx dành riêng cho Sale -->
+            <xpath expr="//field[@name='x_stay_ktx']" position="before">
+                <field name="x_is_assigned_to_room" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='x_stay_ktx']" position="attributes" groups="vlx_ktx.group_vlx_sale_staff">
+                <attribute name="readonly">x_is_assigned_to_room</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. VÔ HIỆU HÓA PIVOT VÀ ẨN MENU ZONE QUA CSS (Global) -->
+    <!-- Áp dụng trên toàn hệ thống Odoo khi người dùng là Nhân viên Sale -->
+    <template id="sale_restriction_ui_hide_robust" inherit_id="web.layout">
+        <xpath expr="." position="inside">
+            <t t-if="request.env.user.has_group('vlx_ktx.group_vlx_sale_staff')">
+                <style>
+                    /* [A] Ẩn nút Pivot triệt để */
+                    .o_cp_switch_pivot, 
+                    .o_view_switch_pivot, 
+                    .o_pivot, 
+                    button.o_pivot,
+                    button[data-view-type='pivot'],
+                    .o_button_switch_pivot,
+                    .o_control_panel .o_cp_switch_buttons .oi-view-pivot,
+                    [data-view-type='pivot'] { 
+                        display: none !important; 
+                    }
+
+                    /* [B] Ẩn Menu Zone triệt để */
+                    /* Phủ định việc hiển thị trong App Drawer, Navbar và Breadcrumbs */
+                    [data-menu-xmlid='vlx_ktx_report.menu_ktx_zone_root'],
+                    [data-menu-xmlid='vlx_ktx_report.menu_ktx_report_group'],
+                    [data-menu-xmlid='vlx_ktx_report.menu_ktx_personnel_group'],
+                    [data-menu-xmlid='vlx_ktx_report.menu_ktx_finance_group'],
+                    .o_app[data-menu-xmlid*='vlx_ktx_report.menu_ktx_zone'],
+                    .o_menu_sections [data-menu-xmlid*='vlx_ktx_report.menu_ktx_zone'] {
+                        display: none !important;
+                    }
+                </style>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- 3. Chặn Pivot trong các Action Báo cáo KTX (Phòng hờ tầng Action) -->
+    <record id="action_ktx_personnel_report" model="ir.actions.act_window">
+        <field name="view_mode">graph</field>
+    </record>
+    
+    <record id="action_ktx_occupancy_density" model="ir.actions.act_window">
+        <field name="view_mode">graph</field>
+    </record>
+
+</odoo>

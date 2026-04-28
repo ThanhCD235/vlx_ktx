@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View danh sách cảnh báo SLA -->
+    <record id="view_ktx_sla_alert_list" model="ir.ui.view">
+        <field name="name">hr.applicant.sla.alert.list</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <list string="Cảnh báo tồn (SLA)" 
+                  decoration-danger="x_ktx_display_alert_status == 'Quá 12h'"
+                  decoration-warning="x_ktx_display_alert_status == 'Chờ xác nhận'"
+                  create="false">
+                <field name="partner_name" string="Ứng viên"/>
+                <field name="x_gender" string="Giới tính"/>
+                <field name="create_date" string="Ngày tạo hồ sơ"/>
+                <field name="x_ktx_request_age" string="Thời gian chờ (Giờ)" widget="float_time"/>
+                <field name="x_ktx_display_alert_status" 
+                       string="Trạng thái"
+                       widget="badge"
+                       decoration-danger="x_ktx_display_alert_status == 'Quá 12h'"
+                       decoration-warning="x_ktx_display_alert_status == 'Chờ xác nhận'"
+                       decoration-info="x_ktx_display_alert_status == 'Chưa xếp'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Hành động: Ứng viên đăng ký KTX nhưng chưa có lịch sử Approved -->
+    <record id="action_ktx_sla_alert" model="ir.actions.act_window">
+        <field name="name">Cảnh báo tồn (SLA)</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_stay_ktx', '=', 'yes'), ('x_is_assigned_to_room', '=', False)]</field>
+        <field name="context">{'order': 'x_ktx_request_age desc'}</field>
+        <field name="view_id" ref="view_ktx_sla_alert_list"/>
+    </record>
+
+</odoo>

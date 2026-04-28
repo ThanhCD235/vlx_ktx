@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Khôi phục action gốc để fix lỗi menu trỏ id=272 không tồn tại -->
+    <record id="view_hr_applicant_form_inherit_interview_date" model="ir.ui.view">
+        <field name="name">hr.applicant.form.inherit.interview.date</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_interview_date" readonly="1" force_save="1" widget="datetime" options="{'format': 'DD/MM/YYYY HH:mm:ss'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ktx_interviewed_applicant" model="ir.actions.act_window">
+        <field name="name">Danh sách ứng viên đã phỏng vấn</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có ứng viên nào đã phỏng vấn.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action 1: Danh sách đậu -->
+    <record id="action_ktx_interviewed_passed" model="ir.actions.act_window">
+        <field name="name">Danh sách đậu</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True), ('x_is_passed', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có ứng viên nào đã phỏng vấn Đậu.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action 2: Danh sách không đậu -->
+    <record id="action_ktx_interviewed_failed" model="ir.actions.act_window">
+        <field name="name">Danh sách không đậu</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True), ('x_is_failed', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có ứng viên nào phỏng vấn Không Đậu.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action 3: Danh sách chờ kết quả -->
+    <record id="action_ktx_interviewed_waiting" model="ir.actions.act_window">
+        <field name="name">Danh sách chờ kết quả</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', True), ('x_is_passed', '=', False), ('x_is_failed', '=', False)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tuyệt vời, không có ứng viên nào đang phải chờ kết quả phỏng vấn.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_ktx_not_interviewed_applicant" model="ir.actions.act_window">
+        <field name="name">Danh sách các ứng viên chưa phỏng vấn</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('x_is_interviewed', '=', False)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tuyệt vời! Tất cả ứng viên đều đã được phỏng vấn.
+            </p>
+        </field>
+    </record>
+</odoo>

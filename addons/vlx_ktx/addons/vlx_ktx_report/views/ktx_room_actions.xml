@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server Action: Mở trực tiếp Form Quyết toán từ menu Hành động của Phòng -->
+    <record id="action_server_ktx_utility_batch_wizard" model="ir.actions.server">
+        <field name="name">Ghi quyết toán điện nước</field>
+        <field name="model_id" ref="vlx_ktx.model_hr_applicant_category"/>
+        <field name="binding_model_id" ref="vlx_ktx.model_hr_applicant_category"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'name': 'Kỳ Quyết toán Điện nước mới',
+    'type': 'ir.actions.act_window',
+    'res_model': 'ktx.utility.reading',
+    'view_mode': 'form',
+    'target': 'current',
+    'context': {
+        'default_room_ids': [(6, 0, records.ids)],
+    }
+}
+        </field>
+    </record>
+</odoo>

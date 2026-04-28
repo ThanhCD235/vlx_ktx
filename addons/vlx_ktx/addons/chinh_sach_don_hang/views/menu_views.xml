@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Các Action tạm thời mở giao diện trống để hiển thị được menu -->
+        <record id="action_luxshare_quang_chau" model="ir.actions.act_window">
+            <field name="name">LUXSHARE - QUANG CHÂU</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_luxshare_quang_chau')" name="res_id"/>
+        </record>
+
+        <record id="action_luxshare_van_trung" model="ir.actions.act_window">
+            <field name="name">LUXSHARE - VÂN TRUNG</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_luxshare_van_trung')" name="res_id"/>
+        </record>
+
+        <record id="action_wistron" model="ir.actions.act_window">
+            <field name="name">WISTRON</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_wistron')" name="res_id"/>
+        </record>
+
+        <record id="action_fii" model="ir.actions.act_window">
+            <field name="name">FII</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_fii')" name="res_id"/>
+        </record>
+
+        <record id="action_adtek" model="ir.actions.act_window">
+            <field name="name">ADTEK</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_adtek')" name="res_id"/>
+        </record>
+
+        <record id="action_fukang_a" model="ir.actions.act_window">
+            <field name="name">FUKANG - A</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_fukang_a')" name="res_id"/>
+        </record>
+
+        <record id="action_newwing" model="ir.actions.act_window">
+            <field name="name">NEWWING</field>
+            <field name="res_model">order.policy</field>
+            <field name="view_mode">form</field>
+            <field eval="ref('chinh_sach_don_hang.policy_newwing')" name="res_id"/>
+        </record>
+
+        <!-- Menu gốc: Chính sách đơn hàng -->
+        <menuitem id="menu_chinh_sach_don_hang_root" 
+                  name="Chính sách đơn hàng" 
+                  web_icon="chinh_sach_don_hang,static/description/icon.png"
+                  sequence="10"/>
+
+        <!-- Các menu con -->
+        <menuitem id="menu_luxshare_quang_chau" 
+                  name="1. LUXSHARE - QUANG CHÂU" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_luxshare_quang_chau"
+                  sequence="10"/>
+
+        <menuitem id="menu_luxshare_van_trung" 
+                  name="2. LUXSHARE - VÂN TRUNG" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_luxshare_van_trung"
+                  sequence="20"/>
+
+        <menuitem id="menu_wistron" 
+                  name="3. WISTRON" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_wistron"
+                  sequence="30"/>
+
+        <menuitem id="menu_fii" 
+                  name="4. FII" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_fii"
+                  sequence="40"/>
+
+        <menuitem id="menu_adtek" 
+                  name="5. ADTEK" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_adtek"
+                  sequence="50"/>
+
+        <menuitem id="menu_fukang_a" 
+                  name="6. FUKANG - A" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_fukang_a"
+                  sequence="60"/>
+
+        <menuitem id="menu_newwing" 
+                  name="7. NEWWING" 
+                  parent="menu_chinh_sach_don_hang_root" 
+                  action="action_newwing"
+                  sequence="70"/>
+    </data>
+</odoo>

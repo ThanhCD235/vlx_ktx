@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Thêm Stat Button vào form Phòng để xem lịch sử điện nước -->
+    <record id="view_hr_applicant_category_form_inherit_utility" model="ir.ui.view">
+        <field name="name">hr.applicant.category.form.inherit.utility</field>
+        <field name="model">hr.applicant.category</field>
+        <field name="inherit_id" ref="vlx_ktx.view_hr_applicant_category_form_ktx"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_utility_readings" 
+                            type="object" 
+                            class="oe_stat_button" 
+                            icon="fa-bolt">
+                        <field name="utility_reading_count" string="Điện nước" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

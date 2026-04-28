@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_ktx_site_tree" model="ir.ui.view">
+      <field name="name">ktx.site.tree</field>
+      <field name="model">ktx.site</field>
+      <field name="arch" type="xml">
+        <list string="Danh sách KTX">
+          <field name="name" string="Tên KTX / Tòa nhà"/>
+          <field name="x_ktx_location" string="Khu vực"/>
+          <field name="address" string="Địa chỉ"/>
+          <field name="room_count" string="Số phòng"/>
+           <field name="total_capacity" string="Tổng Sức chứa"/>
+           <field name="total_vacancy" string="Tổng Còn trống"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_ktx_site_form" model="ir.ui.view">
+      <field name="name">ktx.site.form</field>
+      <field name="model">ktx.site</field>
+      <field name="arch" type="xml">
+        <form string="Thông tin KTX">
+          <sheet>
+            <group>
+              <group>
+                <field name="name" string="Tên KTX / Tòa nhà"/>
+                <field name="x_ktx_location" string="Thuộc Khu Vực"/>
+              </group>
+              <group>
+                <field name="address" string="Địa chỉ"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Danh sách Phòng" name="rooms">
+                <field name="room_ids" readonly="1">
+                  <list>
+                    <field name="name" string="Tên phòng"/>
+                    <field name="x_sub_zone_gender" string="Khu"/>
+                    <field name="x_studio_loai_phong" string="Giới tính"/>
+                    <field name="vacancy" string="Còn trống"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_vlx_ktx_sites" model="ir.actions.act_window">
+      <field name="name">Quản lý KTX / Tòa nhà</field>
+      <field name="res_model">ktx.site</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+  </data>
+</odoo>

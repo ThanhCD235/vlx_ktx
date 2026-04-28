@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="vlx_ktx.ListRenderer.GroupRow">
+        <tr t-attf-class="{{group.count > 0 ? 'o_group_has_content' : ''}} o_group_header {{!group.isFolded ? 'o_group_open' : ''}} cursor-pointer {{ getKtxGroupRowClass(group) }}"
+            t-on-click="(ev) => this.onGroupHeaderClicked(ev, group)"
+        >
+            <t t-set="isKtxSiteGroupRow" t-value="isKtxSiteGroup(group)"/>
+            <th t-on-keydown="(ev) => this.onCellKeydown(ev, group)"
+                tabindex="-1"
+                t-attf-class="o_group_name fs-6 fw-bold {{!group.isFolded ? 'text-900' : 'text-700'}}"
+                t-att-colspan="isKtxSiteGroupRow ? getKtxSiteGroupNameCellColSpan(group) : getGroupNameCellColSpan(group)">
+                <div class="d-flex align-items-center">
+                    <span t-attf-class="o_group_caret fa fa-fw {{group.isFolded ? 'fa-caret-right' : 'fa-caret-down' }} me-1"
+                        t-attf-style="--o-list-group-level: {{getGroupLevel(group)}}"/>
+
+                    <t t-if="isKtxLocationGroup(group)">
+                        <div class="vlx_ktx_group_label vlx_ktx_group_label_location">
+                            <span class="fa fa-map-marker me-2"/>
+                            <span class="vlx_ktx_group_label_main" t-esc="getGroupDisplayName(group)"/>
+                            <span class="vlx_ktx_group_count">(<t t-esc="group.count"/>)</span>
+                        </div>
+                    </t>
+                    <t t-elif="isKtxSiteGroup(group)">
+                        <div class="vlx_ktx_group_label vlx_ktx_group_label_site">
+                            <div class="vlx_ktx_group_checkbox me-2" t-on-click.stop="">
+                                <CheckBox
+                                    disabled="!canSelectRecord"
+                                    value="isKtxSiteGroupSelected(group)"
+                                    className="'d-flex m-0'"
+                                    onChange="() => this.toggleKtxSiteGroupSelection(group)"
+                                />
+                            </div>
+                            <span class="fa fa-building-o me-2"/>
+                            <div class="vlx_ktx_group_site_meta">
+                                <div class="vlx_ktx_group_site_title">
+                                    <span class="vlx_ktx_group_label_main" t-esc="getGroupDisplayName(group)"/>
+                                    <span class="vlx_ktx_group_count">(<t t-esc="group.count"/>)</span>
+                                </div>
+                                <div t-if="getKtxSiteAddress(group)"
+                                     class="vlx_ktx_group_label_meta"
+                                     t-esc="getKtxSiteAddress(group)"/>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <t t-esc="getGroupDisplayName(group)"/> (<t t-esc="group.count"/>)
+                    </t>
+
+                    <div t-if="!isKtxSiteGroupRow and (groupByButtons[group.groupByField.name] and group.record.resId and (!group.isFolded or isKtxSiteGroup(group)))"
+                         t-on-click.stop=""
+                         class="o_group_buttons ms-3">
+                        <t t-foreach="groupByButtons[group.groupByField.name]" t-as="button" t-key="button.id">
+                            <t t-if="!evalInvisible(button.invisible, group.record)">
+                                <ViewButton
+                                    className="button.className"
+                                    clickParams="button.clickParams"
+                                    icon="button.icon"
+                                    record="group.record"
+                                    string="button.string"
+                                    title="button.title"
+                                    tabindex="'-1'"
+                                />
+                            </t>
+                        </t>
+                    </div>
+                    <div t-if="!isKtxSiteGroupRow and showGroupPager(group)" t-on-click.stop="" class="ms-auto">
+                        <Pager t-props="getGroupPagerProps(group)"/>
+                    </div>
+                </div>
+            </th>
+            <th t-if="isKtxSiteGroupRow"
+                t-on-keydown="(ev) => this.onCellKeydown(ev, group)"
+                tabindex="-1"
+                t-attf-class="o_group_name fs-6 fw-bold {{!group.isFolded ? 'text-900' : 'text-700'}}"
+                t-att-colspan="getKtxSiteGroupActionCellColSpan(group)">
+                <div class="d-flex align-items-center">
+                    <div t-if="(groupByButtons[group.groupByField.name] and group.record.resId and (!group.isFolded or isKtxSiteGroup(group)))"
+                         t-on-click.stop=""
+                         class="o_group_buttons">
+                        <t t-foreach="groupByButtons[group.groupByField.name]" t-as="button" t-key="button.id">
+                            <t t-if="!evalInvisible(button.invisible, group.record)">
+                                <ViewButton
+                                    className="button.className"
+                                    clickParams="button.clickParams"
+                                    icon="button.icon"
+                                    record="group.record"
+                                    string="button.string"
+                                    title="button.title"
+                                    tabindex="'-1'"
+                                />
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </th>
+            <th t-if="isKtxSiteGroupRow"
+                t-on-keydown="(ev) => this.onCellKeydown(ev, group)"
+                tabindex="-1"
+                t-attf-class="o_group_name fs-6 fw-bold {{!group.isFolded ? 'text-900' : 'text-700'}}"
+                t-att-colspan="getKtxSiteGroupPagerCellColSpan(group)">
+                <div class="d-flex align-items-center">
+                    <div t-if="showGroupPager(group)" t-on-click.stop="">
+                        <Pager t-props="getGroupPagerProps(group)"/>
+                    </div>
+                </div>
+            </th>
+            <td t-on-keydown="(ev) => this.onCellKeydown(ev, group)"
+                t-foreach="getAggregateColumns(group)"
+                t-as="column"
+                t-key="column.id"
+                t-att-class="{'o_list_number': column.type === 'field'}">
+                <t t-if="column.type === 'field'" t-esc="formatAggregateValue(group, column)"/>
+            </td>
+            <t t-set="groupPagerColspan" t-value="getGroupPagerCellColspan(group)"/>
+            <th t-on-keydown="(ev) => this.onCellKeydown(ev, group)"
+                t-if="groupPagerColspan > 0"
+                t-att-colspan="groupPagerColspan"/>
+        </tr>
+    </t>
+
+    <t t-name="vlx_ktx.KtxRoomCreateDialog">
+        <Dialog size="'lg'" title="'Tạo phòng KTX'">
+            <div class="vlx_ktx_create_dialog">
+                <div class="vlx_ktx_create_mode">
+                    <label class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="vlx_create_mode"
+                               value="single"
+                               t-att-checked="state.createMode === 'single'"
+                               t-on-change="() => this.updateCreateMode('single')"/>
+                        <span class="form-check-label">1 phòng</span>
+                    </label>
+                    <label class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="vlx_create_mode"
+                               value="bulk"
+                               t-att-checked="state.createMode === 'bulk'"
+                               t-on-change="() => this.updateCreateMode('bulk')"/>
+                        <span class="form-check-label">Hàng loạt</span>
+                    </label>
+                </div>
+
+                <div t-if="state.error" class="alert alert-danger mb-3" role="alert">
+                    <t t-esc="state.error"/>
+                </div>
+
+                <div class="vlx_ktx_create_grid">
+                    <div class="vlx_ktx_create_section">
+                        <div class="fw-bold mb-2">Thông tin KTX</div>
+                        <div class="mb-3">
+                            <label class="form-label">Khu vực</label>
+                            <Many2XAutocomplete t-props="locationAutocompleteProps"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Thuộc KTX</label>
+                            <Many2XAutocomplete t-props="siteAutocompleteProps"/>
+                            <div t-if="!state.location"
+                                 class="text-muted small mt-2">
+                                Chọn hoặc tạo khu vực trước, sau đó có thể tìm hoặc tạo KTX ngay tại đây.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Địa chỉ</label>
+                            <input class="form-control"
+                                   t-att-readonly="!canEditSiteAddress"
+                                   t-att-value="selectedSiteAddress"
+                                   t-att-placeholder="canEditSiteAddress ? 'Nhập địa chỉ KTX mới (có thể để trống)' : ''"
+                                   t-on-input="(ev) => this.updateSiteAddress(ev.target.value)"/>
+                            <div t-if="canEditSiteAddress" class="text-muted small mt-2">
+                                KTX vừa tạo có thể bổ sung địa chỉ ngay tại đây trước khi tạo phòng.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sức chứa mỗi phòng</label>
+                            <input class="form-control"
+                                   type="number"
+                                   min="1"
+                                   t-att-value="state.maxCapacity"
+                                   t-on-input="(ev) => this.updateInteger('maxCapacity', ev.target.value, 4)"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Khu</label>
+                            <select class="form-select"
+                                    t-att-value="state.subZone"
+                                    t-on-change="(ev) => this.updateSubZone(ev.target.value)">
+                                <option value="">Để trống để sửa sau</option>
+                                <option value="male">Nam</option>
+                                <option value="female">Nữ</option>
+                                <option value="waiting">Chờ</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label">Giới tính phòng</label>
+                            <select class="form-select"
+                                    t-att-value="state.roomGender"
+                                    t-att-disabled="state.subZone === 'male' || state.subZone === 'female'"
+                                    t-on-change="(ev) => this.updateText('roomGender', ev.target.value)">
+                                <option value="">Để trống để sửa sau</option>
+                                <option value="male">Nam</option>
+                                <option value="female">Nữ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="vlx_ktx_create_section" t-if="state.createMode === 'single'">
+                        <div class="fw-bold mb-2">Tạo 1 phòng</div>
+                        <div class="mb-3">
+                            <label class="form-label">Tên phòng</label>
+                            <input class="form-control"
+                                   placeholder="Ví dụ: P101"
+                                   t-att-value="state.roomName"
+                                   t-on-input="(ev) => this.updateText('roomName', ev.target.value)"/>
+                        </div>
+                        <div class="text-muted small">
+                            Phòng sẽ được tạo ngay trong KTX đã chọn. Nếu cần sửa thêm, bạn có thể mở record sau khi tạo.
+                        </div>
+                    </div>
+
+                    <div class="vlx_ktx_create_section" t-if="state.createMode === 'bulk'">
+                        <div class="fw-bold mb-2">Tạo hàng loạt</div>
+                        <div class="mb-3">
+                            <label class="form-label">Phòng bắt đầu</label>
+                            <input class="form-control"
+                                   placeholder="Ví dụ: P101"
+                                   t-att-value="state.startName"
+                                   t-on-input="(ev) => this.updateText('startName', ev.target.value)"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số phòng cần tạo</label>
+                            <input class="form-control"
+                                   type="number"
+                                   min="1"
+                                   t-att-value="state.quantity"
+                                   t-on-input="(ev) => this.updateInteger('quantity', ev.target.value, 10)"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số phòng mỗi tầng</label>
+                            <input class="form-control"
+                                   type="number"
+                                   min="1"
+                                   t-att-value="state.roomsPerFloor"
+                                   t-on-input="(ev) => this.updateInteger('roomsPerFloor', ev.target.value, 10)"/>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Phòng đầu</label>
+                            <input class="form-control" readonly="readonly" t-att-value="previewFirstRoom"/>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Phòng cuối</label>
+                            <input class="form-control" readonly="readonly" t-att-value="previewLastRoom"/>
+                        </div>
+                        <div class="vlx_ktx_preview_note">
+                            <div class="fw-semibold mb-1">Xem trước</div>
+                            <div class="text-muted small">
+                                <t t-esc="previewText || 'Nhập đầy đủ để xem trước tên phòng.'"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-att-disabled="state.isCreating" t-on-click="props.close">
+                    Hủy
+                </button>
+                <button class="btn btn-primary" t-att-disabled="state.isCreating or state.isLoading" t-on-click="() => this.onConfirm()">
+                    <t t-esc="state.isCreating ? 'Đang tạo...' : 'Tạo phòng'"/>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

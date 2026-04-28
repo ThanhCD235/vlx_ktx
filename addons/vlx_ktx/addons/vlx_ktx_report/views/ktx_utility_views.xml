@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View List: Quyết toán Điện nước -->
+    <record id="view_ktx_utility_reading_list" model="ir.ui.view">
+        <field name="name">ktx.utility.reading.list</field>
+        <field name="model">ktx.utility.reading</field>
+        <field name="arch" type="xml">
+            <list string="Quyết toán Điện nước" decoration-info="total_cost > 0">
+                <field name="name"/>
+                <field name="reading_date"/>
+                <field name="electric_unit_price" optional="show"/>
+                <field name="water_unit_price" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="total_cost" sum="Tổng cộng" widget="monetary"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View Form: Chi tiết Quyết toán (Phiếu tổng) -->
+    <record id="view_ktx_utility_reading_form" model="ir.ui.view">
+        <field name="name">ktx.utility.reading.form</field>
+        <field name="model">ktx.utility.reading</field>
+        <field name="arch" type="xml">
+            <form string="Kỳ Quyết toán Điện nước" edit="0">
+                <header>
+                    <button name="action_confirm" type="object" string="Lưu phiếu" class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_export_excel" type="object" string="Xuất Bảng Excel" class="btn-secondary" groups="base.group_system,vlx_ktx.group_vlx_accounting"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin chung">
+                            <field name="reading_date" readonly="state == 'done'"/>
+                            <field name="room_ids" widget="many2many_tags" options="{'no_create': True}" readonly="state == 'done'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Đơn giá hiện tại">
+                            <field name="electric_unit_price" readonly="state == 'done'"/>
+                            <field name="water_unit_price" readonly="state == 'done'"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Chi tiết các phòng" name="rooms">
+                            <separator string="1. Danh sách Chỉ số Điện Nước theo Phòng"/>
+                            <field name="room_line_ids" readonly="state == 'done'">
+                                <list editable="bottom">
+                                    <field name="room_id" readonly="1" force_save="1"/>
+                                    <field name="occupant_summary" readonly="1" force_save="1" string="Nhân viên trong phòng"/>
+                                    <field name="total_room_days" readonly="1" force_save="1"/>
+                                    <field name="electric_start"/>
+                                    <field name="electric_end"/>
+                                    <field name="water_start"/>
+                                    <field name="water_end"/>
+                                    <field name="electric_cost" readonly="1" force_save="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="water_cost" readonly="1" force_save="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="total_cost" readonly="1" force_save="1" sum="Tổng tiền phòng" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                                <form string="Chi tiết phòng">
+                                    <group>
+                                        <group>
+                                            <field name="room_id" readonly="1"/>
+                                            <field name="total_room_days" readonly="1"/>
+                                        </group>
+                                        <group>
+                                            <field name="electric_cost" readonly="1" widget="monetary"/>
+                                            <field name="water_cost" readonly="1" widget="monetary"/>
+                                            <field name="total_cost" readonly="1" widget="monetary"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group string="Số điện">
+                                            <field name="electric_start"/>
+                                            <field name="electric_end"/>
+                                        </group>
+                                        <group string="Số nước">
+                                            <field name="water_start"/>
+                                            <field name="water_end"/>
+                                        </group>
+                                    </group>
+                                    <notebook>
+                                        <page string="Chi tiết người ở bốc bổ">
+                                            <field name="occupant_line_ids">
+                                                <list editable="bottom" create="0" delete="0">
+                                                    <field name="history_id" column_invisible="True"/>
+                                                    <field name="applicant_id" readonly="1" force_save="1"/>
+                                                    <field name="stay_days" readonly="1" force_save="1"/>
+                                                    <field name="electric_cost" readonly="1" sum="Tổng điện" widget="monetary"/>
+                                                    <field name="water_cost" readonly="1" sum="Tổng nước" widget="monetary"/>
+                                                    <field name="previous_debt" readonly="1" force_save="1" sum="Tổng nợ cũ" widget="monetary"/>
+                                                    <field name="total_cost" readonly="1" sum="Tổng thu" widget="monetary"/>
+                                                    <field name="currency_id" column_invisible="True"/>
+                                                </list>
+                                            </field>
+                                        </page>
+                                    </notebook>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Bảng chia tiền chi tiết theo Nhân viên" name="occupants">
+                            <field name="occupant_detailed_ids" readonly="1">
+                                <list default_order="room_id" create="0" delete="0">
+                                    <field name="history_id" column_invisible="True"/>
+                                    <field name="room_id"/>
+                                    <field name="applicant_id"/>
+                                    <field name="stay_days"/>
+                                    <field name="electric_cost" sum="Tổng điện" widget="monetary"/>
+                                    <field name="water_cost" sum="Tổng nước" widget="monetary"/>
+                                    <field name="previous_debt" sum="Tổng nợ cũ" widget="monetary"/>
+                                    <field name="total_cost" sum="Tổng thu" widget="monetary"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="total_cost" class="oe_subtotal_footer_separator" widget="monetary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View Search: Tìm kiếm & Lọc Quyết toán -->
+    <record id="view_ktx_utility_reading_search" model="ir.ui.view">
+        <field name="name">ktx.utility.reading.search</field>
+        <field name="model">ktx.utility.reading</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Quyết toán">
+                <field name="name"/>
+                <field name="reading_date"/>
+                
+                <separator/>
+                <filter string="Ngày ghi (Tháng/Quý/Năm)" name="filter_date" date="reading_date"/>
+                <separator/>
+                <filter string="Tháng này" name="this_month" 
+                        domain="[('reading_date', '&gt;=', context_today().strftime('%%Y-%%m-01'))]"/>
+                <filter string="Tháng trước" name="last_month" 
+                        domain="[('reading_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')), 
+                                 ('reading_date', '&lt;', context_today().strftime('%%Y-%%m-01'))]"/>
+                
+                <group expand="0" string="Gom nhóm theo">
+                    <filter string="Tháng" name="group_by_month" context="{'group_by': 'reading_date:month'}"/>
+                    <filter string="Quý" name="group_by_quarter" context="{'group_by': 'reading_date:quarter'}"/>
+                    <filter string="Năm" name="group_by_year" context="{'group_by': 'reading_date:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- View List: Lịch sử Chốt số theo Phòng -->
+    <record id="view_ktx_utility_reading_room_history_list" model="ir.ui.view">
+        <field name="name">ktx.utility.reading.room.history.list</field>
+        <field name="model">ktx.utility.reading.room</field>
+        <field name="arch" type="xml">
+            <list string="Lịch sử Chốt số Điện nước" create="0" edit="0" expand="1" export_xlsx="0">
+                <field name="x_ktx_location" column_invisible="1"/>
+                <field name="x_ktx_site_id" column_invisible="1"/>
+                <field name="room_id" column_invisible="1"/>
+                <field name="reading_id" string="Tên kì quyết toán"/>
+                <field name="reading_date"/>
+                <field name="electric_unit_price"/>
+                <field name="water_unit_price"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="total_cost" sum="Tổng cộng" widget="monetary"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Inherit view để MỞ LẠI nút Export cho Admin và Kế toán -->
+    <record id="view_ktx_utility_reading_room_history_list_admin" model="ir.ui.view">
+        <field name="name">ktx.utility.reading.room.history.list.admin</field>
+        <field name="model">ktx.utility.reading.room</field>
+        <field name="inherit_id" ref="view_ktx_utility_reading_room_history_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes" groups="base.group_system,base.group_erp_manager,vlx_ktx.group_vlx_accounting">
+                <attribute name="export_xlsx">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- View Search: Lọc & Nhóm theo Khu vực > KTX > Phòng -->
+    <record id="view_ktx_utility_reading_room_history_search" model="ir.ui.view">
+        <field name="name">ktx.utility.reading.room.history.search</field>
+        <field name="model">ktx.utility.reading.room</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Lịch sử">
+                <field name="room_id"/>
+                <field name="reading_id"/>
+                <field name="reading_date"/>
+                <separator/>
+                <filter string="Ngày ghi (Tháng/Quý/Năm)" name="filter_date" date="reading_date"/>
+                <separator/>
+                <filter string="Tháng này" name="this_month" 
+                        domain="[('reading_date', '&gt;=', context_today().strftime('%%Y-%%m-01'))]"/>
+                <filter string="Tháng trước" name="last_month" 
+                        domain="[('reading_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%%Y-%%m-01')), 
+                                 ('reading_date', '&lt;', context_today().strftime('%%Y-%%m-01'))]"/>
+                <separator/>
+                <group expand="1" string="Gom nhóm theo">
+                    <filter string="Khu vực" name="group_by_location" context="{'group_by': 'x_ktx_location'}"/>
+                    <filter string="Tòa KTX" name="group_by_site" context="{'group_by': 'x_ktx_site_id'}"/>
+                    <filter string="Phòng" name="group_by_room" context="{'group_by': 'room_id'}"/>
+                    <separator/>
+                    <filter string="Tháng" name="group_by_month" context="{'group_by': 'reading_date:month'}"/>
+                    <filter string="Quý" name="group_by_quarter" context="{'group_by': 'reading_date:quarter'}"/>
+                    <filter string="Năm" name="group_by_year" context="{'group_by': 'reading_date:year'}"/>
+                </group>
+                <searchpanel>
+                    <field name="x_ktx_location" string="Khu vực" icon="fa-map-marker" enable_counters="1"/>
+                    <field name="x_ktx_site_id" string="KTX" icon="fa-building-o" enable_counters="1"/>
+                    <field name="room_id" string="Phòng" icon="fa-door-open" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Hành động: Lịch sử Chốt số (Hierarchical) -->
+    <record id="action_ktx_utility_history_hierarchical" model="ir.actions.act_window">
+        <field name="name">Lịch sử Chốt số Điện nước</field>
+        <field name="res_model">ktx.utility.reading.room</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ktx_utility_reading_room_history_search"/>
+        <field name="context">{'search_default_group_by_location': 1, 'search_default_group_by_site': 1, 'search_default_group_by_room': 1, 'expand': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Thống kê lịch sử chốt số điện nước theo từng phòng.
+            </p>
+        </field>
+    </record>
+
+    <!-- Hành động cho Menu Quyết toán -->
+    <record id="action_ktx_utility_reading" model="ir.actions.act_window">
+        <field name="name">Kỳ Quyết toán Điện nước</field>
+        <field name="res_model">ktx.utility.reading</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ktx_utility_reading_search"/>
+        <field name="view_id" ref="view_ktx_utility_reading_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Bấm "Tạo mới" để bắt đầu một kỳ quyết toán điện nước mới.
+            </p>
+            <p>
+                Chọn các phòng cần chốt số, hệ thống sẽ tự động tổng hợp danh sách nhân viên đang lưu trú để chia đều số tiền.
+            </p>
+        </field>
+    </record>
+</odoo>

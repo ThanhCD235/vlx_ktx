@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- =====================================================
+             Record Rule duy nhất cho ktx.report.capacity
+             (Room-level model: mỗi hàng = 1 phòng)
+
+             Áp dụng cho group_vlx_hr_ktx_area_manager.
+             group_vlx_hr_ktx_manager kế thừa (implied) group này
+             nên rule tự động bao phủ cả 3 cấp độ:
+
+             CẤP 1 - Manager cao nhất
+               (KHÔNG có x_ktx_location_ids, KHÔNG có x_ktx_site_ids)
+               → [(1,'=',1)] = xem TOÀN BỘ tất cả khu vực + tòa + phòng
+
+             CẤP 2 - Quản lý Khu vực
+               (CÓ x_ktx_location_ids = [Đồng Tháp], KHÔNG có x_ktx_site_ids)
+               → filter x_ktx_location IN user.x_ktx_location_ids.mapped('code')
+               = chỉ xem khu vực được gán + toàn bộ tòa + phòng trong khu đó
+
+             CẤP 3 - Quản lý Tòa
+               (CÓ x_ktx_location_ids = [Đồng Tháp], CÓ x_ktx_site_ids = [Tòa A])
+               → filter x_ktx_site_id IN user.x_ktx_site_ids.ids
+               = chỉ xem các phòng trong tòa được gán (chính xác cấp phòng)
+
+             KHÔNG tạo rule riêng cho group_vlx_hr_ktx_manager vì Odoo
+             OR các rules cùng model → rule [(1,'=',1)] sẽ phủ toàn bộ.
+             ===================================================== -->
+
+        <record id="rule_ktx_report_capacity_area_manager" model="ir.rule">
+            <field name="name">KTX Report - Phân quyền theo Cấp độ</field>
+            <field name="model_id" ref="vlx_ktx_report.model_ktx_report_capacity"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_hr_ktx_area_manager'))]"/>
+            <field name="domain_force">
+                [('x_ktx_site_id', 'in', user.x_ktx_site_ids.ids)] if user.x_ktx_site_ids else (
+                    [('x_ktx_location', 'in', user.x_ktx_location_ids.mapped('code'))] if user.x_ktx_location_ids else [(1, '=', 1)]
+                )
+            </field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_ktx_utility_reading_room_area_manager" model="ir.rule">
+            <field name="name">KTX Utility Reading Room - Phân quyền theo Cấp độ</field>
+            <field name="model_id" ref="vlx_ktx_report.model_ktx_utility_reading_room"/>
+            <field name="groups" eval="[(4, ref('vlx_ktx.group_vlx_hr_ktx_area_manager'))]"/>
+            <field name="domain_force">
+                [('x_ktx_site_id', 'in', user.x_ktx_site_ids.ids)] if user.x_ktx_site_ids else (
+                    [('x_ktx_location', 'in', user.x_ktx_location_ids.mapped('code'))] if user.x_ktx_location_ids else [(1, '=', 1)]
+                )
+            </field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

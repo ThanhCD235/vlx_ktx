@@ -1,0 +1,12 @@
+.o_view_nocontent {
+    display: none !important;
+}
+
+.o_view_nocontent .o_view_nocontent_smiling_face::before,
+.o_view_nocontent .o_view_nocontent_smiling_face::after,
+.o_view_nocontent .o_view_nocontent_smiling_face i,
+.o_view_nocontent .o_view_nocontent_smiling_face .fa,
+.o_view_nocontent .o_view_nocontent_smiling_face .oi {
+    display: none !important;
+    content: none !important;
+}

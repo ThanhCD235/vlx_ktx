@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ktx_room_info_wizard_form" model="ir.ui.view">
+        <field name="name">ktx.room.info.wizard.form</field>
+        <field name="model">ktx.room.info.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Thông tin phòng KTX" create="0" edit="0" delete="0">
+                <sheet>
+                    <group col="2">
+                        <group string="Thông tin phòng">
+                            <field name="room_id" readonly="1"/>
+                            <field name="x_ktx_site_id" readonly="1"/>
+                            <field name="x_ktx_location" readonly="1"/>
+                            <field name="x_sub_zone_gender" readonly="1"/>
+                            <field name="x_studio_loai_phong" readonly="1"/>
+                        </group>
+                        <group string="Sức chứa hiện tại">
+                            <field name="max_capacity" readonly="1"/>
+                            <field name="occupancy_count" readonly="1"/>
+                            <field name="vacancy" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <separator string="Danh sách người đang ở"/>
+
+                    <div class="alert alert-info" role="alert" invisible="line_ids">
+                        Phòng này hiện chưa có người ở hoặc chưa có lịch sử xác nhận vào phòng.
+                    </div>
+
+                    <field name="line_ids" nolabel="1">
+                        <list string="Người ở trong phòng" create="0" edit="0" delete="0">
+                            <field name="applicant_id" string="Người ở"/>
+                            <field name="x_gender" string="Giới tính"/>
+                            <field name="x_identification_id" string="Số CCCD"/>
+                            <field name="x_working_company_id" string="Công ty"/>
+                            <field name="check_in_date" string="Ngày xác nhận vào phòng"/>
+                            <button name="action_open_evict_wizard" 
+                                    string="Rời phòng" 
+                                    type="object" 
+                                    icon="fa-sign-out" 
+                                    class="btn-danger"
+                                    groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

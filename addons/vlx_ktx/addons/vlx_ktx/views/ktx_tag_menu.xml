@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="hr_recruitment.hr_applicant_category_action" model="ir.actions.act_window">
+      <field name="domain">[('x_ktx_location', '=', False)]</field>
+    </record>
+
+    <record id="view_vlx_ktx_room_tags_tree" model="ir.ui.view">
+      <field name="name">vlx.ktx.room.tags.tree</field>
+      <field name="model">hr.applicant.category</field>
+      <field name="arch" type="xml">
+        <list string="KTX" class="vlx_ktx_room_tags_list" default_order="x_ktx_location,name" editable="bottom">
+          <field name="name" string="Tag Name" width="430px"/>
+          <field
+            name="x_room_status"
+            string="Trạng thái"
+            widget="badge"
+            decoration-success="x_room_status == 'empty'"
+            decoration-warning="x_room_status == 'partial'"
+            decoration-danger="x_room_status == 'full'"
+            width="132px"
+          />
+          <field name="x_sub_zone_gender" string="Khu" width="116px"/>
+          <field name="x_studio_loai_phong" string="Gioi tinh Phong" width="118px" readonly="x_sub_zone_gender in ('male', 'female')"/>
+          <button
+            type="object"
+            name="action_open_room_info"
+            string="Xem"
+            title="Xem thông tin phòng"
+            class="btn-secondary vlx_ktx_room_info_button"
+          />
+          <button
+            type="object"
+            name="action_open_swap_wizard"
+            string="Swap"
+            title="Hoán đổi / Chuyển phòng cho ứng viên trong phòng này"
+            class="btn-warning"
+            groups="vlx_ktx.group_vlx_hr_ktx_manager,base.group_system"
+            invisible="occupied_count == 0"
+          />
+          <field name="max_capacity" string="Suc chua" width="62px"/>
+          <field name="vacancy" string="Con trong" width="62px"/>
+          <field name="occupied_count" invisible="1"/>
+          <groupby name="x_ktx_site_id">
+            <field name="address"/>
+            <field name="room_count"/>
+            <field name="total_capacity"/>
+            <field name="total_vacancy"/>
+            <field name="x_can_manage"/>
+            <button
+              type="object"
+              name="action_open_edit_form"
+              icon="fa-pencil"
+              class="btn-link"
+              title="Sua KTX"
+              invisible="not x_can_manage"
+            />
+            <button
+              type="object"
+              name="action_delete_if_empty"
+              icon="fa-trash"
+              title="Xoa KTX"
+              class="btn-link text-danger"
+              invisible="not x_can_manage"
+              confirm="Ban chac chan muon xoa KTX nay? He thong chi xoa duoc khi KTX khong con phong nao."
+            />
+          </groupby>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_ktx_site_form" model="ir.ui.view">
+      <field name="name">ktx.site.form</field>
+      <field name="model">ktx.site</field>
+      <field name="arch" type="xml">
+        <form string="Thông tin Lô/Tòa KTX">
+          <sheet>
+            <group>
+              <group>
+                <field name="name" string="Tên KTX / Tòa nhà"/>
+                <field name="x_ktx_location" string="Khu vực"/>
+                <field name="address" string="Địa chỉ"/>
+              </group>
+              <group>
+                <field name="room_count" string="Số phòng"/>
+                <field name="total_capacity" string="Tổng sức chứa"/>
+                <field name="total_vacancy" string="Tổng còn trống"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_vlx_ktx_room_tags_search" model="ir.ui.view">
+      <field name="name">vlx.ktx.room.tags.search</field>
+      <field name="model">hr.applicant.category</field>
+      <field name="arch" type="xml">
+        <search string="Tim KTX">
+          <field name="name"/>
+          <searchpanel>
+            <field name="x_ktx_location" string="Khu vực" expand="1" enable_counters="1" icon="fa-map-marker"/>
+            <field name="x_ktx_site_id" string="KTX" select="one" expand="1" enable_counters="1" icon="fa-building-o"/>
+            <field name="x_sub_zone_gender" string="Khu" select="one" expand="1" enable_counters="1" icon="fa-folder-open"/>
+            <field name="x_studio_loai_phong" string="Giới tính" select="one" expand="1" enable_counters="1" icon="fa-venus-mars"/>
+          </searchpanel>
+        </search>
+      </field>
+    </record>
+
+    <record id="view_vlx_ktx_room_tags_form" model="ir.ui.view">
+      <field name="name">vlx.ktx.room.tags.form</field>
+      <field name="model">hr.applicant.category</field>
+      <field name="arch" type="xml">
+        <form string="Thong tin KTX">
+          <sheet>
+            <group col="2">
+              <group string="Thông tin Phòng">
+                <field name="name" string="Tên phòng" required="1"/>
+                <field name="max_capacity" string="Sức chứa"/>
+                <field name="vacancy" string="Còn trống" readonly="1"/>
+                <field name="x_sub_zone_gender" string="Khu"/>
+                <field name="x_studio_loai_phong" string="Giới tính phòng" readonly="x_sub_zone_gender in ('male', 'female')"/>
+              </group>
+              <group string="Thông tin KTX">
+                <field name="x_ktx_location" string="Khu vực" required="1"/>
+                <field name="x_ktx_site_id" string="Thuộc Tòa KTX" required="1" context="{'default_x_ktx_location': x_ktx_location}" options="{'no_create_edit': True, 'no_open': True}"/>
+                <field name="x_address" string="Địa chỉ"/>
+              </group>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_vlx_ktx_room_tags" model="ir.actions.act_window">
+      <field name="name">KTX</field>
+      <field name="res_model">hr.applicant.category</field>
+      <field name="view_mode">list,form</field>
+      <field name="view_id" ref="vlx_ktx.view_vlx_ktx_room_tags_tree"/>
+      <field name="search_view_id" ref="vlx_ktx.view_vlx_ktx_room_tags_search"/>
+      <field name="domain">[('x_ktx_location', '!=', False)]</field>
+      <field name="context">{'group_by': ['x_ktx_location', 'x_ktx_site_id']}</field>
+    </record>
+
+    <record id="action_vlx_ktx_room_tags_list_view" model="ir.actions.act_window.view">
+      <field name="sequence" eval="1"/>
+      <field name="view_mode">list</field>
+      <field name="view_id" ref="vlx_ktx.view_vlx_ktx_room_tags_tree"/>
+      <field name="act_window_id" ref="vlx_ktx.action_vlx_ktx_room_tags"/>
+    </record>
+
+    <record id="action_vlx_ktx_room_tags_form_view" model="ir.actions.act_window.view">
+      <field name="sequence" eval="2"/>
+      <field name="view_mode">form</field>
+      <field name="view_id" ref="vlx_ktx.view_vlx_ktx_room_tags_form"/>
+      <field name="act_window_id" ref="vlx_ktx.action_vlx_ktx_room_tags"/>
+    </record>
+
+    <menuitem
+      id="menu_vlx_ktx_root"
+      name="KTX"
+      parent="hr_recruitment.menu_hr_recruitment_root"
+      action="vlx_ktx.action_vlx_ktx_room_tags"
+      sequence="60"
+      groups="hr_recruitment.group_hr_recruitment_user,vlx_ktx.group_vlx_hr_ktx_manager"
+    />
+
+
+  </data>
+</odoo>

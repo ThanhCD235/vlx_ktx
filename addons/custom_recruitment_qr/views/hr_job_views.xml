@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Client Action for the Scanner -->
+    <record id="action_cccd_scanner" model="ir.actions.client">
+        <field name="name">Quét CCCD</field>
+        <field name="tag">custom_recruitment_qr.cccd_scanner_action</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Main Menu Item (App Switcher) -->
+    <menuitem id="menu_custom_cccd_scanner"
+              name="Quét CCCD"
+              action="action_cccd_scanner"
+              web_icon="fa fa-qrcode,#ffffff,#714B67"
+              groups="base.group_system,vlx_ktx.group_vlx_sale_staff"
+              sequence="1"/>
+
+    <!-- Also add it to Recruitment menu -->
+    <menuitem id="menu_custom_cccd_scanner_recruitment"
+              name="Quét CCCD"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              action="action_cccd_scanner"
+              groups="base.group_system,vlx_ktx.group_vlx_sale_staff"
+              sequence="5"/>
+
+    <!-- ═══ Tùy chỉnh form Ứng viên ═══ -->
+    <record id="view_hr_applicant_form_qr_customizations" model="ir.ui.view">
+        <field name="name">hr.applicant.form.qr.customizations</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+
+            <!-- Thêm field ẩn x_recruiter_locked để điều khiển readonly -->
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="x_recruiter_locked" invisible="1"/>
+            </xpath>
+
+            <!-- Recruiter: KHÓA CỨNG cho tất cả, chỉ Admin (group_system) mới sửa được -->
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="readonly">x_recruiter_locked</attribute>
+            </xpath>
+
+            <!-- XÓA field Interviewers hoàn toàn (Đã được xử lý ở module vlx_ktx) -->
+            <!-- <xpath expr="//field[@name='interviewer_ids']" position="replace"/> -->
+
+        </field>
+    </record>
+</odoo>

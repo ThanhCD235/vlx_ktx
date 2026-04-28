@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vlx_equipment_schedule_manager,vlx.equipment.schedule.manager,model_vlx_equipment_schedule,group_equipment_manager,1,1,1,1
+access_vlx_equipment_receipt_manager,vlx.equipment.receipt.manager,model_vlx_equipment_receipt,group_equipment_manager,1,1,1,1
+access_vlx_equipment_receipt_line_manager,vlx.equipment.receipt.line.manager,model_vlx_equipment_receipt_line,group_equipment_manager,1,1,1,1
+access_vlx_equipment_wizard,equipment.setup.wizard.manager,model_equipment_setup_wizard,group_equipment_manager,1,1,1,1
+access_vlx_equipment_wizard_line,equipment.setup.wizard.line.manager,model_equipment_setup_wizard_line,group_equipment_manager,1,1,1,1
+access_vlx_equipment_mass_schedule_wizard,vlx.equipment.mass.schedule.wizard,model_vlx_equipment_mass_schedule_wizard,group_equipment_manager,1,1,1,1

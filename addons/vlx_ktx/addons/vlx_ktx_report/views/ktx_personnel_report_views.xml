@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View Pivot: Báo cáo Quân số theo Đơn hàng -->
+    <record id="view_hr_applicant_personnel_pivot" model="ir.ui.view">
+        <field name="name">hr.applicant.personnel.pivot</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <pivot string="Báo cáo Quân số theo Đơn hàng" display_quantity="true">
+                <field name="x_working_company_id" type="row"/>
+                <field name="x_is_male" type="measure"/>
+                <field name="x_is_female" type="measure"/>
+                <field name="x_is_stay_ktx" type="measure"/>
+                <field name="x_is_self_housing" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- View Graph: Mật độ cư trú (Tỷ lệ lấp đầy theo công ty qua Job Position) -->
+    <record id="view_hr_applicant_occupancy_graph" model="ir.ui.view">
+        <field name="name">hr.applicant.occupancy.graph</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <graph string="Mật độ cư trú theo Công ty" type="pie">
+                <field name="x_working_company_id"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- View Pivot: Mật độ cư trú chi tiết -->
+    <record id="view_hr_applicant_occupancy_pivot" model="ir.ui.view">
+        <field name="name">hr.applicant.occupancy.pivot</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <pivot string="Chi tiết Mật độ cư trú" display_quantity="true">
+                <field name="x_working_company_id" type="row"/>
+                <field name="categ_ids" type="row"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>
